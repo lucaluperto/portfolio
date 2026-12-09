@@ -22,7 +22,8 @@
 <link rel="stylesheet" href="palettes.css?v=4">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='0' fill='%23c4341c'/><path d='M16 20h15v44h28v16H16z' fill='white'/><path d='M84 80H69V36H41V20h43z' fill='white' fill-opacity='0.55'/></svg>">
 <script src="/portfolio-consent.js?v=2" defer></script>
-<script src="/portfolio-navigation.js?v=2" defer></script>
+<script src="/portfolio-navigation.js?v=3" defer></script>
+<link rel="stylesheet" href="/project-navigation.css?v=1">
 </head>
 <body data-portfolio-page="home">
 <div class="page">
@@ -30,12 +31,7 @@
 
 <header class="site"><div class="w">
   <a class="name" href="index.html">Luca Luperto</a>
-  <nav aria-label="Main">
-    <a href="#work">Work</a>
-    <a href="#content">Reels</a>
-    <a href="#about">About</a>
-    <a class="pill dark" href="#contact">Write to me</a>
-  </nav>
+  <nav aria-label="Main"><a data-portfolio-link href="#work">Projects</a><a data-portfolio-link href="#content">Reels</a><a data-portfolio-link href="#about">About</a><a class="pill dark" data-portfolio-link href="#contact">Contact</a></nav>
 </div></header>
 
 <main>
@@ -48,7 +44,7 @@
   <h1>I'm <em>Luca</em>, growth &amp; lifecycle marketer.</h1>
   <p class="lede">I made ads, wrote guest emails and ran creator partnerships for 13 Italian hotels.</p>
   <div class="hero-cta">
-    <a class="pill dark" href="#contact">Write to me</a>
+    <a class="pill dark" href="#work" data-portfolio-link>Explore projects →</a>
     <a class="pill line" href="cv-luca-luperto.pdf">Download CV</a>
   </div>
   <div class="stage2">
@@ -56,17 +52,18 @@
       <img src="portrait.png" width="680" height="610" alt="Luca Luperto">
     </div>
     <nav class="orbit" aria-label="Case studies">
-      <a class="proj p1" data-project-link="overview" href="azzurro-ads.html"><img class="proj-logo" src="logo-azzurro.jpg" alt="" width="32" height="32"><span class="proj-k">Azzurro Club Vacanze</span><b>13 hotels</b><span class="proj-d">campaigns &amp; CRM</span></a>
-      <a class="proj p2" data-project-link="creator" href="comedy-week.html"><span class="proj-k">Azzurro creators</span><b>≈35.41M</b><span class="proj-d">observed views · 61/65 Reels</span></a>
-      <a class="proj p3" data-project-link="food" href="italy-food-prn.html"><img class="proj-logo" src="logo-italy-food-prn.jpg" alt="" width="32" height="32"><span class="proj-k">Italy Food PRN</span><b>≈80,000</b><span class="proj-d">new followers · four channels</span></a>
-      <a class="proj p4" data-project-link="kolms" href="kolms-creative.html"><img class="proj-logo" src="logo-kolms.jpg" alt="" width="32" height="32"><span class="proj-k">Kolms Creative</span><b>Hotel films</b><span class="proj-d">sales &amp; direction</span></a>
+      <a class="proj p1" data-project-link="overview" href="azzurro-ads.html"><img class="proj-logo" src="logo-azzurro.jpg" alt="" width="32" height="32"><span class="proj-k">Azzurro Club Vacanze</span><b>13 hotels</b><span class="proj-d">campaigns &amp; CRM</span><span class="orbit-action">Explore 6 cases<span aria-hidden="true"> →</span></span></a>
+      <a class="proj p2" data-project-link="creator" href="comedy-week.html"><span class="proj-k">Azzurro · Comedy Week</span><b>≈35.41M</b><span class="proj-d">observed views · 61/65 Reels</span><span class="orbit-action">Open case<span aria-hidden="true"> →</span></span></a>
+      <a class="proj p3" data-project-link="food" href="italy-food-prn.html"><img class="proj-logo" src="logo-italy-food-prn.jpg" alt="" width="32" height="32"><span class="proj-k">Italy Food PRN</span><b>≈80,000</b><span class="proj-d">new followers · four channels</span><span class="orbit-action">Open case<span aria-hidden="true"> →</span></span></a>
+      <a class="proj p4" data-project-link="kolms" href="kolms-creative.html"><img class="proj-logo" src="logo-kolms.jpg" alt="" width="32" height="32"><span class="proj-k">Kolms Creative</span><b>Hotel films</b><span class="proj-d">sales &amp; direction</span><span class="orbit-action">Open case<span aria-hidden="true"> →</span></span></a>
     </nav>
   </div>
 </section>
 
 
 
-<section class="w rise" id="work" data-draw>
+<section class="w project-directory" id="work" aria-labelledby="projects-h"><h2 class="sec-h" id="projects-h">Projects<span>.</span></h2><div class="project-grid"><a class="project-tile" href="azzurro-ads.html" data-project-link="overview"><img src="live-winter.jpg" alt="" loading="lazy"><div><h3>Azzurro Club Vacanze</h3><p>Paid, CRM and creator work across 13 hotels.</p><span class="tile-action">Explore 6 case studies<span aria-hidden="true"> →</span></span></div></a><a class="project-tile" href="italy-food-prn.html" data-project-link="food"><img src="food-deliveroo.jpg" alt="" loading="lazy"><div><h3>Italy Food PRN</h3><p>Food Reels for four channels that gained about 80,000 followers.</p><span class="tile-action">Open case study<span aria-hidden="true"> →</span></span></div></a><a class="project-tile" href="kolms-creative.html" data-project-link="kolms"><img src="https://i.ytimg.com/vi/XB32aeEuvFM/hqdefault.jpg" alt="" loading="lazy"><div><h3>Kolms Creative</h3><p>Commercial pitches and film production. Eight more Reels requested after a trial shoot.</p><span class="tile-action">Open case study<span aria-hidden="true"> →</span></span></div></a></div></section>
+<section class="w rise" data-draw>
   <div class="sheet-h"><h2 class="label">Selected films and live shows</h2></div>
   <div class="card sheet">
     <div class="strip">
@@ -77,7 +74,7 @@
       <a class="frame" data-project-link="creator" href="comedy-week.html">
         <span class="shot"><span class="pic"><img loading="lazy" src="live-summer.jpg" alt="Full audience at a summer Comedy Week show"><span class="scrim"></span><span class="fig"><b>≈35.41M</b><span>public views · partial archive</span></span></span>
           <svg class="mark" aria-hidden="true" viewBox="0 0 100 75" preserveAspectRatio="none"><path class="pen d2" pathLength="1" d="M52 3 C 88 2, 99 20, 97 40 C 95 66, 72 74, 46 73 C 15 72, 2 56, 4 35 C 6 14, 26 3, 60 6" fill="none" stroke="#f2803e" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
-        <span class="cap keep write">02 Comedy Week</span>
+        <span class="cap keep write">Comedy Week · Open case →</span>
       </a>
       <a class="frame" href="https://www.youtube.com/watch?v=fjkOmv7LNKc">
         <span class="shot"><span class="pic"><img loading="lazy" src="https://i.ytimg.com/vi/fjkOmv7LNKc/maxresdefault.jpg" alt="Still from La Settima, a hotel restaurant"><span class="play">Watch ↗</span></span></span>
@@ -86,7 +83,7 @@
       <a class="frame" data-project-link="kolms" href="kolms-creative.html">
         <span class="shot"><span class="pic"><img loading="lazy" src="https://i.ytimg.com/vi/Z34dHeLaLwA/maxresdefault.jpg" alt="Litoraneo Suite Hotel, a Kolms Creative film"><span class="scrim"></span><span class="fig"><b>Hotel film</b><span>Litoraneo Suite Hotel</span></span></span>
           <svg class="mark" aria-hidden="true" viewBox="0 0 100 75" preserveAspectRatio="none"><path class="pen d3" pathLength="1" d="M4 5 L 96 3 L 97 71 L 3 72 L 5 9" fill="none" stroke="#f2803e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
-        <span class="cap keep write">04 Litoraneo Suite Hotel</span>
+        <span class="cap keep write">Kolms Creative · Open case →</span>
       </a>
     </div>
   </div>
@@ -143,82 +140,7 @@
   </div>
 </section>
 
-<section class="w cases">
-  <div class="sec-head rise"><h2 class="sec-h">case studies<span>.</span></h2></div>
 
-  <article class="card case rise" data-draw>
-    <div class="case-text">
-      <div class="case-top"><span class="label">Paid media · CRM · content</span><span class="when">2022–26</span></div>
-      <h3><a data-project-link="overview" href="azzurro-ads.html">Azzurro Club Vacanze</a></h3>
-      <p class="part"><b>The brief</b><span>Give guests a direct route from discovering a hotel to requesting a quote.</span></p>
-      <p class="part"><b>My role</b><span>I created ads, monitored requests in Helevo and wrote guest emails.</span></p>
-
-      <a class="go" data-project-link="overview" href="azzurro-ads.html">Read the case →</a>
-      <div class="case-links" aria-label="Azzurro case studies"><a data-project-link="lead" href="azzurro-lead-campaign.html">Lead campaign</a><a data-project-link="crm" href="azzurro-email-crm.html">Email &amp; CRM</a><a data-project-link="meta" href="azzurro-ads-2025.html">296 ads in 2025</a><a data-project-link="social" href="azzurro-content.html">Content &amp; social</a><a data-project-link="caribe" href="caribe-bay.html">Caribe Bay films</a></div>
-    </div>
-    <figure class="result">
-      <b>The result</b>
-      <div class="big"><strong>9,134 leads</strong><span>in one 12-week Meta campaign</span></div>
-      <div class="chart">
-        <span class="muted">Weekly leads</span>
-        <div class="legend" style="margin-top:8px"><span><i class="k"></i>Weeks 1–8</span><span><i class="k hot"></i>Weeks 9–12</span></div>
-        <svg role="img" aria-label="Weekly leads rising to 1,873 in late December, then falling to 193 and below in January" viewBox="0 0 520 220">
-          <line class="axis" x1="10" x2="516" y1="190" y2="190"/>
-          <path class="bar" d="M22,190 V135.3 Q22,131.3 26,131.3 H42 Q46,131.3 46,135.3 V190 Z" tabindex="0" data-tip="10/11–16/11: 734 leads"/>
-          <path class="bar" d="M64,190 V127.7 Q64,123.7 68,123.7 H84 Q88,123.7 88,127.7 V190 Z" tabindex="0" data-tip="17/11–23/11: 829 leads"/>
-          <path class="bar" d="M106,190 V135.6 Q106,131.6 110,131.6 H126 Q130,131.6 130,135.6 V190 Z" tabindex="0" data-tip="24/11–30/11: 730 leads"/>
-          <path class="bar" d="M148,190 V127.9 Q148,123.9 152,123.9 H168 Q172,123.9 172,127.9 V190 Z" tabindex="0" data-tip="01/12–07/12: 826 leads"/>
-          <path class="bar" d="M190,190 V121.9 Q190,117.9 194,117.9 H210 Q214,117.9 214,121.9 V190 Z" tabindex="0" data-tip="08/12–14/12: 901 leads"/>
-          <path class="bar" d="M232,190 V95.6 Q232,91.6 236,91.6 H252 Q256,91.6 256,95.6 V190 Z" tabindex="0" data-tip="15/12–21/12: 1,230 leads"/>
-          <path class="bar" d="M274,190 V84 Q274,80 278,80 H294 Q298,80 298,84 V190 Z" tabindex="0" data-tip="22/12–28/12: 1,375 leads"/>
-          <path class="bar" d="M316,190 V44.2 Q316,40.2 320,40.2 H336 Q340,40.2 340,44.2 V190 Z" tabindex="0" data-tip="29/12–04/01: 1,873 leads"/>
-          <path class="bar hot" d="M358,190 V178.6 Q358,174.6 362,174.6 H378 Q382,174.6 382,178.6 V190 Z" tabindex="0" data-tip="05/01–11/01: 193 leads"/>
-          <path class="bar hot" d="M400,190 V178.1 Q400,174.1 404,174.1 H420 Q424,174.1 424,178.1 V190 Z" tabindex="0" data-tip="12/01–18/01: 199 leads"/>
-          <path class="bar hot" d="M442,190 V183.6 Q442,179.6 446,179.6 H462 Q466,179.6 466,183.6 V190 Z" tabindex="0" data-tip="19/01–25/01: 130 leads"/>
-          <path class="bar hot" d="M484,190 V184.9 Q484,180.9 488,180.9 H504 Q508,180.9 508,184.9 V190 Z" tabindex="0" data-tip="26/01–01/02: 114 leads"/>
-          <text class="val" x="328" y="30" text-anchor="middle">1,873</text>
-          <path class="pen d2" pathLength="1" d="M430 150 C 500 146, 522 162, 516 184 C 510 199, 440 200, 380 199 C 344 202, 340 178, 358 162 C 372 150, 402 148, 440 150" fill="none" stroke="#f2803e" stroke-width="3" stroke-linecap="round"/>
-          <text class="tag write" x="380" y="138">JANUARY</text>
-          <text x="34" y="210" text-anchor="middle">10/11</text><text x="160" y="210" text-anchor="middle">01/12</text><text x="286" y="210" text-anchor="middle">22/12</text><text x="412" y="210" text-anchor="middle">12/01</text>
-        </svg>
-      </div>
-    </figure>
-  </article>
-
-  <article class="card case rise">
-    <div class="case-text">
-      <div class="case-top"><span class="label">Creator marketing</span><span class="when">2024–Feb 2026 archive</span></div>
-      <h3><a data-project-link="creator" href="comedy-week.html">Azzurro creator programme</a></h3>
-      <p class="part"><b>The brief</b><span>Connect the hotel experience with creator stories and live comedy.</span></p>
-      <p class="part"><b>My role</b><span>I created Comedy Week, booked talent and directed the shoots.</span></p>
-
-      <a class="go" data-project-link="creator" href="comedy-week.html">Read the case →</a>
-    </div>
-    <figure class="result">
-      <b>The result</b>
-      <div class="big"><strong>≈35.41M</strong><span>public views across 61 of 65 Reels</span></div>
-      <div class="pair">
-        <img loading="lazy" src="live-summer.jpg" alt="Full audience at a summer show in the resort arena">
-        <img loading="lazy" src="live-winter.jpg" alt="A winter edition of Comedy Week on stage">
-      </div>
-    </figure>
-  </article>
-
-  <div class="pair">
-    <article class="card small-case rise">
-      <span class="label">Food media · content operations</span>
-      <h3><a data-project-link="food" href="italy-food-prn.html">Italy Food PRN</a></h3>
-      <p>I edited, published and reviewed the performance of short food videos on four channels.</p>
-      <div class="big"><strong>≈80,000</strong><span>new followers across four channels</span></div>
-    </article>
-    <article class="card small-case rise">
-      <span class="label">B2B services · sales</span>
-      <h3><a data-project-link="kolms" href="kolms-creative.html">Kolms Creative</a></h3>
-      <p>I pitched content projects, scoped the shoots and handled client follow-up.</p>
-      <div class="big"><strong>8 Reels</strong><span>requested after one trial shoot</span></div>
-    </article>
-  </div>
-</section>
 
 <section class="w bento" aria-label="Experience, education, skills and tools">
 
@@ -318,6 +240,7 @@
 </main>
 
 <footer class="site"><div class="w">
+  <span data-pilot-banner hidden><a data-feedback-link href="/feedback.html">Give portfolio feedback →</a></span>
   <span><a href="mailto:lucaluperto99@gmail.com">lucaluperto99@gmail.com</a></span>
   <span><a href="https://www.linkedin.com/in/lupertoluca">LinkedIn</a></span>
   <span>Cookies: analytics and anonymous session recording, processed in the EU, with your consent. No advertising, no profiling. <button type="button" class="clink" onclick="llAnalytics()" hidden>Cookie settings</button></span>

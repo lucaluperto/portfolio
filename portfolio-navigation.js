@@ -37,28 +37,19 @@
     pageCaptured = capture('portfolio_page_view');
   }
 
-  function withContext(anchor, includeRole) {
+  function withContext(anchor) {
     const url = new URL(anchor.href);
     if (url.origin !== location.origin) return;
-    if (includeRole && role) url.searchParams.set('focus', role);
+    if (role) url.searchParams.set('focus', role);
     if (pilot) url.searchParams.set('study', 'pilot-01');
     anchor.href = url.href;
   }
 
-  document.querySelectorAll('[data-project-link], .series a, .next a')
-    .forEach(anchor => withContext(anchor, true));
-  document.querySelectorAll('[data-role-link], [data-portfolio-link]')
-    .forEach(anchor => withContext(anchor, false));
-  document.querySelectorAll('[data-back-to-role]').forEach(anchor => {
-    if (role) {
-      anchor.href = '/' + role + '/#projects';
-      anchor.textContent = 'Back to ' + roles[role] + ' projects';
-    }
-    withContext(anchor, false);
-  });
+  document.querySelectorAll('[data-project-link], [data-role-link], [data-portfolio-link], .series a, .next a')
+    .forEach(withContext);
   if (pilot) {
     document.querySelectorAll('[data-pilot-banner]').forEach(banner => { banner.hidden = false; });
-    document.querySelectorAll('[data-feedback-link]').forEach(anchor => withContext(anchor, true));
+    document.querySelectorAll('[data-feedback-link]').forEach(withContext);
   }
 
   const copy = document.querySelector('[data-copy-role]');

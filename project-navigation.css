@@ -1,0 +1,60 @@
+/* Project directories and wayfinding share the portfolio's existing palette and type. */
+.project-directory { scroll-margin-block-start: 20px; }
+.project-directory .sec-h { margin-bottom: 20px; }
+.project-grid, .case-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.project-tile, .case-tile {
+  background: var(--surface); color: var(--ink); text-decoration: none;
+  border: 1px solid var(--line-2); border-radius: 16px; overflow: hidden;
+  transition: border-color .16s, box-shadow .16s;
+}
+.project-tile:hover, .case-tile:hover, .proj:hover { color: var(--ink); border-color: var(--blue); box-shadow: 0 5px 18px rgba(15,42,51,.13); }
+.project-tile { display: flex; flex-direction: column; }
+.project-tile > img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+.project-tile:nth-child(2) > img { object-position: center 35%; }
+.project-tile > div { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 18px 20px 20px; gap: 8px; }
+.project-tile h3 { font: 700 clamp(21px,2.1vw,30px)/1.15 var(--display); margin: 0; }
+.project-tile p { color: var(--body); font-size: 16px; line-height: 1.45; margin: 0 0 8px; }
+.tile-action, .orbit-action { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; font-weight: 700; }
+.tile-action { margin-top: auto; }
+.orbit-action { font-size: 14px; margin-top: 6px; }
+.proj { border: 1px solid var(--line-2); animation: none; }
+.proj-k::after { content: none; }
+.crumbs { margin-bottom: clamp(16px,3vw,32px); }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 0; }
+.crumbs li { display: inline-flex; align-items: center; font-size: 14px; line-height: 1.35; }
+.crumbs li + li::before { content: '›'; padding-inline: 9px; color: var(--dim); }
+.crumbs a, .story-links a, .proof-caption a, .timeline a, .phones figcaption a, .frame .cap {
+  text-decoration: underline; text-underline-offset: .2em;
+}
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-weight: 700; }
+.crumbs [aria-current] { color: var(--ink); font-weight: 600; }
+.hub-heading .lede { max-width: 59ch; }
+.hub-cases { scroll-margin-top: 16px; }
+.hub-cases h2 { margin: 28px 0 16px; }
+.case-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.case-tile { display: grid; grid-template-columns: 90px minmax(0,1fr) auto; align-items: center; gap: 14px; padding-right: 16px; }
+.case-tile img, .case-tile svg { width: 90px; height: 88px; object-fit: cover; }
+.case-tile .lead-thumb { padding: 8px; background: var(--panel); fill: var(--blue); }
+.case-tile strong { display: block; font-size: 18px; color: var(--blue); text-decoration: underline; text-underline-offset: .2em; line-height: 1.25; }
+.case-tile small { display: block; margin-top: 4px; color: var(--dim); font-size: 14px; line-height: 1.35; }
+.case-tile > span:last-child { color: var(--blue); font-size: 22px; }
+.proof-picture { position: relative; }
+.media-action { position: absolute; bottom: 8px; right: 8px; padding: 5px 9px; border-radius: 6px; background: var(--ink); color: white; font: 700 12px/1.35 var(--sans); }
+header.site nav a:not(.pill), .pf-header nav a:not(.pill) { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .24em; }
+.project-story .return-link { color: var(--blue); }
+:where(a,button,summary):focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+@media (max-width: 900px) { .orbit .proj { inset: auto; } }
+@media (max-width: 720px) {
+  .project-grid, .case-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .project-tile { display: grid; grid-template-columns: minmax(74px,28%) minmax(0,1fr); }
+  .project-tile > img { height: 100%; min-height: 116px; }
+  .project-tile > div { padding: 12px 14px; gap: 4px; }
+  .project-tile p { font-size: 14px; margin-bottom: 3px; }
+  .tile-action { font-size: 14px; }
+  .case-tile { grid-template-columns: 66px minmax(0,1fr) auto; gap: 10px; padding-right: 10px; }
+  .case-tile img, .case-tile svg { width: 66px; height: 80px; }
+  .pf-header .pf-wrap { flex-wrap: wrap; }
+  header.site nav, .pf-header nav { gap: 0 12px; }
+  header.site nav .pill, .pf-header nav .pill { padding-inline: 12px; }
+}
+header.site nav .pill.dark, .pf-header nav .pill.dark { color: white; }

@@ -22,9 +22,10 @@
 <link rel="stylesheet" href="palettes.css?v=4">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='0' fill='%23c4341c'/><path d='M16 20h15v44h28v16H16z' fill='white'/><path d='M84 80H69V36H41V20h43z' fill='white' fill-opacity='0.55'/></svg>">
 <script src="/portfolio-consent.js?v=2" defer></script>
-<script src="/portfolio-navigation.js?v=2" defer></script>
+<script src="/portfolio-navigation.js?v=3" defer></script>
 <link rel="stylesheet" href="/portfolio-paths.css?v=1">
 <link rel="stylesheet" href="project-stories.css?v=1">
+<link rel="stylesheet" href="/project-navigation.css?v=1">
 </head>
 <body data-portfolio-page="case" data-portfolio-case="kolms">
 <div class="page">
@@ -32,15 +33,11 @@
 
 <header class="site"><div class="w">
   <a class="name" href="/" data-portfolio-link>Luca Luperto</a>
-  <nav aria-label="Main">
-    <a href="/#work" data-portfolio-link>Work</a>
-    <a href="index.html#about">About</a>
-    <a class="pill dark" href="index.html#contact">Write to me</a>
-  </nav>
+  <nav aria-label="Main"><a data-portfolio-link href="/#work">Projects</a><a data-portfolio-link href="/#content">Reels</a><a data-portfolio-link href="/#about">About</a><a class="pill dark" data-portfolio-link href="/#contact">Contact</a></nav>
 </div></header>
 
 <main class="case-page">
-<article class="w col project-story"><div class="story-top"><div class="story-intro"><p class="eyebrow">Kolms Creative · Personal project</p><h1>From a first conversation to a shoot</h1><p class="lede">I pitched a trial shoot to an existing contact at GH Estate Iseo and agreed the scope.</p></div><div class="story-cover"><div class="proof "><a class="proof-picture" href="https://www.youtube.com/watch?v=XB32aeEuvFM"><img src="https://i.ytimg.com/vi/XB32aeEuvFM/hqdefault.jpg" alt="Hotel Waldorf studio film"></a><p class="proof-caption">Studio portfolio · Hotel Waldorf film ↗</p></div></div></div>
+<article class="w col project-story"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/#work" data-portfolio-link>Projects</a></li><li><span aria-current="page">Kolms Creative</span></li></ol></nav><div class="story-top"><div class="story-intro"><p class="eyebrow">Kolms Creative · Personal project</p><h1>From a first conversation to a shoot</h1><p class="lede">I pitched a trial shoot to an existing contact at GH Estate Iseo and agreed the scope.</p></div><div class="story-cover"><div class="proof "><a class="proof-picture" href="https://www.youtube.com/watch?v=XB32aeEuvFM"><img src="https://i.ytimg.com/vi/XB32aeEuvFM/hqdefault.jpg" alt="Hotel Waldorf studio film"><span class="media-action">Watch film ↗</span></a><p class="proof-caption">Studio portfolio · Hotel Waldorf film ↗</p></div></div></div>
 <section class="story-process" data-portfolio-section="project_process" aria-label="My work on this project"><ol><li><h3>Open the conversation</h3><p>I sent the portfolio, followed up and asked which deliverables and budget would work.</p></li>
 <li><h3>Agree the trial</h3><p>I clarified pricing, travel and the scope of a shoot with expenses covered.</p></li>
 <li><h3>Coordinate delivery</h3><p>I coordinated the date. The team shot on 1 June 2026 and my colleague handled the edits and revisions.</p></li></ol></section>
@@ -57,6 +54,7 @@
 </main>
 
 <footer class="site"><div class="w">
+  <span data-pilot-banner hidden><a data-feedback-link href="/feedback.html">Give portfolio feedback →</a></span>
   <span><a href="mailto:lucaluperto99@gmail.com">lucaluperto99@gmail.com</a></span>
   <span><a href="https://www.linkedin.com/in/lupertoluca">LinkedIn</a></span>
   <span>Cookies: analytics and anonymous session recording, processed in the EU, with your consent. No advertising, no profiling. <button type="button" class="clink" onclick="llAnalytics()" hidden>Cookie settings</button></span>
