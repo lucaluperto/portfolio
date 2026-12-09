@@ -1,0 +1,20 @@
+.campaign-funnel { margin-block: 1.8rem; scroll-margin-top: 5rem; }
+.campaign-funnel h3 { margin: 0 0 .45rem; font-size: clamp(1.35rem, 3vw, 1.85rem); }
+.campaign-funnel .funnel-scope { margin: 0 0 .8rem; font-size: .95rem; }
+.funnel-metrics { display: flex; flex-wrap: wrap; gap: .75rem; margin: .75rem 0; }
+.funnel-metrics > div { flex: 1 1 10rem; padding: .7rem .8rem; border-top: 3px solid var(--pencil-text); background: var(--surface); }
+.funnel-metrics dt { font-weight: 650; }
+.funnel-metrics dd { margin: .35rem 0 0; }
+.funnel-metrics strong, .funnel-metrics small { display: block; }
+.funnel-metrics strong { font-size: 1.2rem; }
+.funnel-metrics small { margin-top: .25rem; font-size: .9rem; }
+.funnel-boundary { border-top: 1px dashed currentColor; padding-top: .7rem; font-size: .95rem; }
+.funnel-boundary b { margin-right: .25rem; }
+.funnel-crm > summary, .campaign-overview > summary { cursor: pointer; color: var(--blue); font-weight: 650; padding-block: .7rem; text-decoration: underline; text-underline-offset: .2em; }
+.funnel-crm > p { margin: 0; }
+.campaign-overview { margin-block: 1rem; }
+.campaign-overview .campaign-funnel { margin-top: .3rem; }
+@media (max-width: 600px) {
+  .funnel-metrics { display: grid; gap: .45rem; }
+  .funnel-metrics > div { border-top: 0; border-left: 3px solid var(--pencil-text); }
+}

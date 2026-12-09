@@ -39,7 +39,7 @@
 
   let lastReaderCase;
   function recordReaderCase() {
-    const selected = document.getElementById(location.hash.slice(1))?.dataset.readerCase;
+    const selected = document.getElementById(location.hash.slice(1))?.closest('[data-reader-case]')?.dataset.readerCase;
     if (!selected) lastReaderCase = undefined;
     else if (selected !== lastReaderCase && capture('portfolio_case_open', {project: selected})) lastReaderCase = selected;
   }

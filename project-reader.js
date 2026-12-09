@@ -15,7 +15,7 @@
     if (!target) return;
     requestAnimationFrame(() => {
       if (moveFocus) {
-        const focusTarget = selected || target.querySelector('summary, h2') || target;
+        const focusTarget = target.querySelector(':scope > h3, :scope > summary') || selected || target;
         if (!focusTarget.hasAttribute('tabindex')) focusTarget.tabIndex = -1;
         focusTarget.focus({preventScroll: true});
       }
