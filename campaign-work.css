@@ -1,0 +1,20 @@
+.project-story .ad-intro h1 { max-width: 24ch; margin-block: 12px; }
+.project-story .ad-intro .lede { max-width: 65ch; margin: 0; font-size: clamp(17px, 1.8vw, 21px); }
+.ad-gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(12px,2.1vw,28px); }
+.project-story .ad-gallery { margin-top: 32px; }
+.ad-example { overflow: hidden; background: var(--surface); border-radius: 16px; border: 1px solid var(--line); }
+.ad-example video { display: block; width: 100%; aspect-ratio: 9/16; object-fit: contain; background: #16212a; }
+.ad-facts { padding: clamp(12px,1.8vw,20px); }
+.ad-facts .eyebrow { font-size: 11px; }
+.project-story .ad-facts h3 { font-size: 22px; line-height: 1.12; margin: 7px 0 16px; }
+.ad-facts dl { margin: 0; }
+.ad-facts dl div { display: flex; justify-content: space-between; gap: 8px; padding-block: 4px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.ad-facts dt,.ad-facts dd { font-size: 16px; margin: 0; }
+.ad-facts dd { font-weight: 700; }
+.ad-facts small,.project-story .ad-source { font-size: 13px; color: var(--dim); }
+@media (max-width: 740px) {
+  .ad-gallery { grid-template-columns: 1fr; }
+  .ad-example { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); align-items: center; }
+  .project-story .ad-facts h3 { font-size: 18px; }
+  .ad-facts dt,.ad-facts dd { font-size: 14px; }
+}
