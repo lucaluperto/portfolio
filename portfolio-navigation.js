@@ -12,17 +12,20 @@
 
   function capture(event, properties = {}) {
     try {
-      if (localStorage.getItem('ll-analytics') !== 'yes' ||
+      if (localStorage.getItem('ll-internal') === 'yes' ||
+          localStorage.getItem('ll-analytics') !== 'yes' ||
           sessionStorage.getItem('ll-preview') === 'yes' ||
           !['lucaluperto.it', 'www.lucaluperto.it'].includes(location.hostname) ||
           typeof window.posthog?.capture !== 'function') return false;
-      window.posthog.capture(event, {
+      const payload = {
         page_type: page,
         portfolio_role: role || 'general',
         portfolio_audience: pilot ? 'pilot-01' : 'regular',
         ...(project ? {project} : {}),
         ...properties
-      });
+      };
+      window.posthog.capture(event, payload);
+      if (typeof window.gtag === 'function') window.gtag('event', event, payload);
       return true;
     } catch (error) {
       return false;
