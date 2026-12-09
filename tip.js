@@ -198,7 +198,7 @@
     }).then(function (r) {
       if (!r.ok) { throw new Error('http ' + r.status); }
       f.innerHTML = '<p class="cform-h">Thank you</p>' +
-        '<p>Your message is on its way. I usually reply within a day.</p>';
+        '<p>Your message has been sent.</p>';
       if (window.posthog && typeof window.posthog.capture === 'function') {
         window.posthog.capture('form_submit', {
           from: (location.pathname.split('/').pop() || 'index.html'),
