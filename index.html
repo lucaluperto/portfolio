@@ -22,8 +22,10 @@
 <link rel="stylesheet" href="palettes.css?v=4">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='0' fill='%23c4341c'/><path d='M16 20h15v44h28v16H16z' fill='white'/><path d='M84 80H69V36H41V20h43z' fill='white' fill-opacity='0.55'/></svg>">
 <script src="/portfolio-consent.js?v=2" defer></script>
-<script src="/portfolio-navigation.js?v=3" defer></script>
+<script src="/portfolio-navigation.js?v=4" defer></script>
 <link rel="stylesheet" href="/project-navigation.css?v=1">
+<link rel="stylesheet" href="/project-reader.css?v=1">
+<script src="/project-reader.js?v=1" defer></script>
 </head>
 <body data-portfolio-page="home">
 <div class="page">
@@ -53,7 +55,7 @@
     </div>
     <nav class="orbit" aria-label="Case studies">
       <a class="proj p1" data-project-link="overview" href="azzurro-ads.html"><img class="proj-logo" src="logo-azzurro.jpg" alt="" width="32" height="32"><span class="proj-k">Azzurro Club Vacanze</span><b>13 hotels</b><span class="proj-d">campaigns &amp; CRM</span><span class="orbit-action">Explore 6 cases<span aria-hidden="true"> →</span></span></a>
-      <a class="proj p2" data-project-link="creator" href="comedy-week.html"><span class="proj-k">Azzurro · Comedy Week</span><b>≈35.41M</b><span class="proj-d">observed views · 61/65 Reels</span><span class="orbit-action">Open case<span aria-hidden="true"> →</span></span></a>
+      <a class="proj p2" data-project-link="creator" href="azzurro-ads.html#case-creator"><span class="proj-k">Azzurro · Comedy Week</span><b>≈35.41M</b><span class="proj-d">observed views · 61/65 Reels</span><span class="orbit-action">Open case<span aria-hidden="true"> →</span></span></a>
       <a class="proj p3" data-project-link="food" href="italy-food-prn.html"><img class="proj-logo" src="logo-italy-food-prn.jpg" alt="" width="32" height="32"><span class="proj-k">Italy Food PRN</span><b>≈80,000</b><span class="proj-d">new followers · four channels</span><span class="orbit-action">Open case<span aria-hidden="true"> →</span></span></a>
       <a class="proj p4" data-project-link="kolms" href="kolms-creative.html"><img class="proj-logo" src="logo-kolms.jpg" alt="" width="32" height="32"><span class="proj-k">Kolms Creative</span><b>Hotel films</b><span class="proj-d">sales &amp; direction</span><span class="orbit-action">Open case<span aria-hidden="true"> →</span></span></a>
     </nav>
@@ -71,7 +73,7 @@
         <span class="shot"><span class="pic"><img loading="lazy" src="https://i.ytimg.com/vi/XB32aeEuvFM/maxresdefault.jpg" alt="Still from the Hotel Waldorf property film"><span class="play">Watch ↗</span></span></span>
         <span class="cap"><b>01</b> Hotel Waldorf, Kolms Creative</span>
       </a>
-      <a class="frame" data-project-link="creator" href="comedy-week.html">
+      <a class="frame" data-project-link="creator" href="azzurro-ads.html#case-creator">
         <span class="shot"><span class="pic"><img loading="lazy" src="live-summer.jpg" alt="Full audience at a summer Comedy Week show"><span class="scrim"></span><span class="fig"><b>≈35.41M</b><span>public views · partial archive</span></span></span>
           <svg class="mark" aria-hidden="true" viewBox="0 0 100 75" preserveAspectRatio="none"><path class="pen d2" pathLength="1" d="M52 3 C 88 2, 99 20, 97 40 C 95 66, 72 74, 46 73 C 15 72, 2 56, 4 35 C 6 14, 26 3, 60 6" fill="none" stroke="#f2803e" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
         <span class="cap keep write">Comedy Week · Open case →</span>
@@ -237,9 +239,16 @@
   </form>
 </section>
 
+<section class="w site-tree" id="site-map" aria-labelledby="map-title">
+<details><summary id="map-title">Site map</summary><nav aria-label="Site map"><ul class="tree-root"><li><a href="#work" data-portfolio-link>Projects</a><ul>
+<li><a href="azzurro-ads.html" data-project-link="overview">Azzurro Club Vacanze</a><ul><li><a href="azzurro-ads.html#case-lead" data-project-link="lead">Summer lead campaign</a></li><li><a href="azzurro-ads.html#case-meta" data-project-link="meta">Forte Family Village ads</a></li><li><a href="azzurro-ads.html#case-crm" data-project-link="crm">Winter newsletter</a></li><li><a href="azzurro-ads.html#case-creator" data-project-link="creator">Comedy Week &amp; creators</a></li><li><a href="azzurro-ads.html#case-social" data-project-link="social">Hotel social content</a></li><li><a href="azzurro-ads.html#case-caribe" data-project-link="caribe">Caribe Bay</a></li></ul></li>
+<li><a href="italy-food-prn.html" data-project-link="food">Italy Food PRN</a></li><li><a href="kolms-creative.html" data-project-link="kolms">Kolms Creative</a></li></ul></li>
+<li><a href="#content" data-portfolio-link>Reels</a></li><li><a href="#about" data-portfolio-link>About</a><ul><li><a href="cv-luca-luperto.pdf" >Download CV</a></li></ul></li><li><a href="#contact" data-portfolio-link>Contact</a></li>
+<li data-pilot-banner hidden><a href="feedback.html" data-feedback-link>Portfolio feedback</a></li></ul></nav></details></section>
 </main>
 
 <footer class="site"><div class="w">
+  <a href="#site-map" data-portfolio-link>Site map</a>
   <span data-pilot-banner hidden><a data-feedback-link href="/feedback.html">Give portfolio feedback →</a></span>
   <span><a href="mailto:lucaluperto99@gmail.com">lucaluperto99@gmail.com</a></span>
   <span><a href="https://www.linkedin.com/in/lupertoluca">LinkedIn</a></span>

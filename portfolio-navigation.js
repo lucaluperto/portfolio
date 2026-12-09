@@ -37,6 +37,16 @@
     pageCaptured = capture('portfolio_page_view');
   }
 
+  let lastReaderCase;
+  function recordReaderCase() {
+    const selected = document.getElementById(location.hash.slice(1))?.dataset.readerCase;
+    if (!selected) lastReaderCase = undefined;
+    else if (selected !== lastReaderCase && capture('portfolio_case_open', {project: selected})) lastReaderCase = selected;
+  }
+  window.addEventListener('hashchange', recordReaderCase);
+  document.addEventListener('portfolio:analytics-ready', recordReaderCase);
+  recordReaderCase();
+
   function withContext(anchor) {
     const url = new URL(anchor.href);
     if (url.origin !== location.origin) return;
@@ -80,20 +90,20 @@
         target.hostname === 'www.linkedin.com') {
       capture('portfolio_contact_click', {channel: target.protocol === 'mailto:' ? 'email' : 'linkedin'});
     }
-    if (project === 'creator' && target.hostname === 'www.instagram.com' &&
+    if ((project === 'creator' || anchor.closest('[data-reader-case="creator"]')) && target.hostname === 'www.instagram.com' &&
         target.pathname.includes('/reel/')) {
-      capture('portfolio_reel_open', {placement: anchor.closest('#creator-archive-rows') ? 'archive' : 'featured'});
+      capture('portfolio_reel_open', {project: 'creator', placement: anchor.closest('#creator-archive-rows') ? 'archive' : 'featured'});
     }
   });
 
-  if (project === 'creator') {
+  if (document.getElementById('creator-season')) {
     document.getElementById('creator-season')?.addEventListener('change', () => {
-      capture('portfolio_archive_filter', {filter_type: 'season'});
+      capture('portfolio_archive_filter', {project: 'creator', filter_type: 'season'});
     });
     let searchCaptured = false;
     document.getElementById('creator-search')?.addEventListener('input', event => {
       if (!searchCaptured && event.target.value.trim()) {
-        searchCaptured = capture('portfolio_archive_filter', {filter_type: 'search'});
+        searchCaptured = capture('portfolio_archive_filter', {project: 'creator', filter_type: 'search'});
       }
     });
   }
@@ -101,7 +111,7 @@
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (entry.isIntersecting && capture('portfolio_section_seen', {section: entry.target.dataset.portfolioSection})) {
+        if (entry.isIntersecting && capture('portfolio_section_seen', {section: entry.target.dataset.portfolioSection, project: entry.target.closest('[data-reader-case]')?.dataset.readerCase || project})) {
           observer.unobserve(entry.target);
         }
       });
