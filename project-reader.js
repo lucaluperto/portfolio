@@ -1,11 +1,9 @@
 (() => {
   const cases = [...document.querySelectorAll('[data-reader-case]')];
   const index = document.querySelector('#case-studies');
-  const map = document.querySelector('#site-map details');
 
   function showDestination(moveFocus) {
     const target = document.getElementById(location.hash.slice(1));
-    if (map && target?.id === 'site-map') map.open = true;
     const selected = target?.closest('[data-reader-case]');
     for (const section of cases) {
       if (section !== selected && !section.hidden) {
@@ -13,7 +11,7 @@
       }
       section.hidden = section !== selected;
     }
-    if (!selected && target !== index && target?.id !== 'site-map') return;
+    if (!selected && target !== index) return;
     if (!target) return;
     requestAnimationFrame(() => {
       if (moveFocus) {

@@ -84,7 +84,13 @@
     const targetRole = anchor.dataset.roleLink;
     const targetCase = anchor.dataset.projectLink;
     if (targetRole) capture('portfolio_role_select', {target_role: targetRole});
-    if (targetCase) capture('portfolio_project_select', {target_project: targetCase});
+    if (targetCase) {
+      const reel = anchor.closest('[data-reel]')?.dataset.reel;
+      capture('portfolio_project_select', {
+        target_project: targetCase,
+        ...(reel ? {placement: 'video_gallery', video_id: reel} : {})
+      });
+    }
     if (anchor.matches('[data-feedback-link]')) capture('portfolio_feedback_open');
     if (anchor.dataset.portfolioContact || target.protocol === 'mailto:' ||
         target.hostname === 'www.linkedin.com') {
