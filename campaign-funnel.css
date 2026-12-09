@@ -1,20 +1,57 @@
-.campaign-funnel { margin-block: 1.8rem; scroll-margin-top: 5rem; }
-.campaign-funnel h3 { margin: 0 0 .45rem; font-size: clamp(1.35rem, 3vw, 1.85rem); }
-.campaign-funnel .funnel-scope { margin: 0 0 .8rem; font-size: .95rem; }
-.funnel-metrics { display: flex; flex-wrap: wrap; gap: .75rem; margin: .75rem 0; }
-.funnel-metrics > div { flex: 1 1 10rem; padding: .7rem .8rem; border-top: 3px solid var(--pencil-text); background: var(--surface); }
-.funnel-metrics dt { font-weight: 650; }
-.funnel-metrics dd { margin: .35rem 0 0; }
-.funnel-metrics strong, .funnel-metrics small { display: block; }
-.funnel-metrics strong { font-size: 1.2rem; }
-.funnel-metrics small { margin-top: .25rem; font-size: .9rem; }
-.funnel-boundary { border-top: 1px dashed currentColor; padding-top: .7rem; font-size: .95rem; }
-.funnel-boundary b { margin-right: .25rem; }
-.funnel-crm > summary, .campaign-overview > summary { cursor: pointer; color: var(--blue); font-weight: 650; padding-block: .7rem; text-decoration: underline; text-underline-offset: .2em; }
-.funnel-crm > p { margin: 0; }
+.campaign-funnel, .creator-measurements { scroll-margin-top: 5rem; }
+.campaign-funnel { margin-block: 1.8rem; }
+.campaign-funnel > h3 { margin: 0 0 .45rem; font-size: clamp(1.35rem, 3vw, 1.85rem); }
+.campaign-funnel .funnel-scope { margin: 0 0 1rem; font-size: .95rem; }
 .campaign-overview { margin-block: 1rem; }
+.campaign-overview > summary { cursor: pointer; color: var(--blue); font-weight: 650; padding-block: .7rem; text-decoration: underline; text-underline-offset: .2em; }
 .campaign-overview .campaign-funnel { margin-top: .3rem; }
-@media (max-width: 600px) {
-  .funnel-metrics { display: grid; gap: .45rem; }
-  .funnel-metrics > div { border-top: 0; border-left: 3px solid var(--pencil-text); }
+
+.funnel-metrics, .funnel-boundary, .funnel-crm { margin: 0 0 0 .5rem; }
+.funnel-metrics { padding: .5rem 0 0; border-left: 3px solid var(--blue); }
+.funnel-metrics > div { position: relative; display: grid; grid-template-columns: minmax(7rem, 10rem) 1fr; align-items: baseline; gap: .6rem; padding: .35rem 0 .65rem 1.35rem; }
+.funnel-metrics > div::before, .funnel-boundary::before, .funnel-crm::before {
+  content: ''; position: absolute; box-sizing: border-box; width: .75rem; height: .75rem;
+  left: calc(-.375rem - 1.5px); top: .7rem; border-radius: 50%; background: var(--blue);
+}
+.funnel-metrics dt { color: var(--dim); font-size: .95rem; font-weight: 650; }
+.funnel-metrics dd { margin: 0; }
+.funnel-metrics strong, .funnel-metrics small { display: block; }
+.funnel-metrics strong { font-size: clamp(1.05rem,2vw,1.35rem); font-variant-numeric: tabular-nums; }
+.funnel-metrics small { font-size: .87rem; }
+.funnel-boundary, .funnel-crm { position: relative; padding: .35rem 0 .9rem 1.35rem; border-left: 3px dashed var(--dim); font-size: .95rem; }
+.funnel-boundary b { display: block; }
+.funnel-boundary::before { border-radius: 2px; background: var(--ink); }
+.funnel-crm { padding-bottom: 0; border-color: transparent; }
+.funnel-crm::after { content: ''; position: absolute; left: -3px; top: 0; height: .9rem; border-left: 3px dashed var(--dim); }
+.funnel-crm::before { z-index: 1; background: var(--surface); border: 2px dashed var(--dim); }
+.funnel-crm > b { font-size: 1.12rem; }
+.funnel-crm > span { margin-left: .55rem; font-size: .85rem; color: var(--dim); }
+.project-story .funnel-crm > p { margin: .15rem 0 0; font-size: .95rem; }
+
+/* Each player and its own reporting share a row, including narrow screens. */
+.project-story .ad-gallery { margin: 1rem 0; grid-template-columns: repeat(auto-fit,minmax(min(100%, 20rem),1fr)); gap: .75rem; }
+.ad-gallery .ad-example { display: grid; grid-template-columns: minmax(0,37%) minmax(0,1fr); align-items: center; }
+.ad-gallery .ad-facts { padding: .7rem; }
+.project-story .ad-facts h3 { margin: .2rem 0 .55rem; font-size: clamp(1rem, 1.6vw, 1.25rem); }
+.ad-facts dt, .ad-facts dd { font-size: .85rem; }
+.video-funnel { display: grid; grid-template-columns: minmax(0, min(30%, 14rem)) minmax(0,1fr); align-items: center; gap: clamp(.7rem, 3vw, 2rem); margin-block: 1rem; }
+.project-story .video-funnel .video-proof { margin: 0; padding: 0; width: 100%; }
+.video-funnel .proof-caption { font-size: .8rem; overflow-wrap: anywhere; }
+.video-path { min-width: 0; }
+
+.creator-case .reel-evidence { margin: 1rem 0; gap: .85rem; }
+.creator-case .reel-evidence .phone { display: grid; grid-template-columns: minmax(0, 38%) minmax(0,1fr); align-items: center; gap: clamp(.6rem,2vw,1.2rem); width: 100%; max-width: none; margin: 0; transform: none; }
+.creator-case .reel-evidence .phone-body { width: 100%; max-width: 10rem; justify-self: end; }
+.creator-case .reel-evidence figcaption { padding: 0; }
+.creator-case .reel-count { margin: .35rem 0; color: var(--blue); font-size: clamp(1.5rem,3vw,2.1rem); line-height: 1.1; }
+.creator-case .reel-count small { font-size: .85rem; }
+.creator-measurements .funnel-data-stop { margin-bottom: 0; }
+.creator-measurements .funnel-destination { margin: 0!important; padding: 1rem 0 1rem 1rem!important; border-left: 3px dashed var(--dim); }
+.creator-measurements .reel-evidence { border-left: 3px solid var(--blue); padding-left: 1rem; margin-bottom: 0; padding-bottom: 1rem; }
+.creator-measurements .funnel-data-stop { margin-top: 0; }
+.creator-measurements .funnel-crm { margin-left: 0; }
+@media (max-width: 700px) {
+  .creator-case .reel-evidence { grid-template-columns: 1fr; }
+  .funnel-metrics > div { grid-template-columns: 1fr; gap: .1rem; }
+  .video-funnel { align-items: start; }
 }
