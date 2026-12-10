@@ -1,0 +1,66 @@
+(() => {
+  if (!window.HTMLDialogElement) return;
+  const links = [...document.querySelectorAll('a[data-ifp-reel]')];
+  if (!links.length) return;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'ifp-player';
+  dialog.setAttribute('aria-labelledby', 'ifp-player-title');
+  const header = document.createElement('header');
+  const title = document.createElement('h2');
+  title.id = 'ifp-player-title';
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'ifp-close';
+  close.textContent = 'Close ×';
+  close.setAttribute('aria-label', 'Close video preview');
+  header.append(title, close);
+  const content = document.createElement('div');
+  const original = document.createElement('a');
+  original.textContent = 'Watch the original on Instagram ↗';
+  original.target = '_blank';
+  original.rel = 'noopener noreferrer';
+  dialog.append(header, content, original);
+  let trigger;
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    content.replaceChildren();
+    trigger?.focus({preventScroll: true});
+  });
+  for (const link of links) link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const id = link.dataset.ifpReel;
+    if (!/^[\w-]{11}$/.test(id)) return;
+    event.preventDefault();
+    trigger = link;
+    title.textContent = link.dataset.title;
+    original.href = link.href;
+    const panel = document.createElement('div');
+    panel.className = 'ifp-load-panel';
+    const note = document.createElement('p');
+    note.textContent = 'This player is provided by Instagram. Loading it connects to Instagram and may use its cookies.';
+    const load = document.createElement('button');
+    load.type = 'button';
+    load.className = 'ifp-load';
+    load.textContent = 'Load Instagram player';
+    load.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.title = title.textContent;
+      frame.src = 'https://www.instagram.com/reel/' + id + '/embed/';
+      frame.allow = 'fullscreen; encrypted-media; picture-in-picture';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      content.replaceChildren(frame);
+      original.focus({preventScroll: true});
+    });
+    panel.append(note, load);
+    content.replaceChildren(panel);
+    if (!dialog.isConnected) document.body.append(dialog);
+    dialog.showModal();
+    close.focus();
+  });
+})();
