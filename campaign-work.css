@@ -18,3 +18,24 @@
   .project-story .ad-facts h3 { font-size: 18px; }
   .ad-facts dt,.ad-facts dd { font-size: 14px; }
 }
+
+.ad-gallery .ad-objective {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .3rem .8rem;
+  background: var(--blue);
+  color: white;
+  font-size: .9rem;
+  text-decoration: none;
+}
+.ad-objective strong { text-decoration: underline; text-underline-offset: .18em; }
+.ad-objective span:last-child { margin-left: auto; }
+.ad-objective:focus-visible { outline: 3px solid white; outline-offset: -5px; }
+.project-story .featured-total { margin: .5rem 0 0; font-size: .9rem; }
+.forte-totals { margin-top: 1.65rem; padding-top: 1.2rem; border-top: 2px solid var(--line); }
+.forte-totals h3 { margin: 0 0 .25rem; }
+#forte-lead-stage { scroll-margin-block-start: 5rem; }
+#forte-lead-stage:target { background: var(--surface); outline: 2px solid var(--blue); outline-offset: 2px; }
