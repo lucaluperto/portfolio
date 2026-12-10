@@ -2,17 +2,31 @@
   const cases = [...document.querySelectorAll('[data-reader-case]')];
   const index = document.querySelector('#case-studies');
 
+  const overview = document.querySelector('[data-hub-overview]');
+  const gallery = overview?.querySelector('.work-films');
+  gallery?.addEventListener('play', event => {
+    if (!(event.target instanceof HTMLVideoElement)) return;
+    gallery.querySelectorAll('video').forEach(video => {
+      if (video !== event.target) video.pause();
+    });
+  }, true);
+
   function showDestination(moveFocus) {
     const target = document.getElementById(location.hash.slice(1));
     const selected = target?.closest('[data-reader-case]');
+    if (overview) {
+      if (selected && !overview.hidden) gallery?.querySelectorAll('video').forEach(video => video.pause());
+      overview.hidden = Boolean(selected);
+    }
     for (const section of cases) {
       if (section !== selected && !section.hidden) {
         section.querySelectorAll('video').forEach(video => video.pause());
       }
       section.hidden = section !== selected;
     }
-    if (!selected && target !== index) return;
-    if (!target) return;
+    if (!target || (!selected && target !== index && !overview?.contains(target))) return;
+    const disclosure = target.closest('details');
+    if (disclosure) disclosure.open = true;
     requestAnimationFrame(() => {
       if (moveFocus) {
         const focusTarget = target.querySelector(':scope > h3, :scope > summary') || selected || target;
