@@ -11,6 +11,22 @@
     });
   }, true);
 
+  const picker = overview?.querySelector('.campaign-picker');
+  if (picker) {
+    const buttons = [...picker.querySelectorAll('button')];
+    function pick(active) {
+      for (const button of buttons) {
+        const panel = document.getElementById(button.getAttribute('aria-controls'));
+        panel.hidden = button !== active;
+        button.setAttribute('aria-pressed', String(!panel.hidden));
+        if (panel.hidden) panel.querySelector('video')?.pause();
+      }
+    }
+    for (const button of buttons) button.addEventListener('click', () => pick(button));
+    pick(buttons[0]);
+    picker.hidden = false;
+  }
+
   function showDestination(moveFocus) {
     const target = document.getElementById(location.hash.slice(1));
     const selected = target?.closest('[data-reader-case]');

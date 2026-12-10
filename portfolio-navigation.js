@@ -83,6 +83,9 @@
     const target = new URL(anchor.href);
     const targetRole = anchor.dataset.roleLink;
     const targetCase = anchor.dataset.projectLink;
+    if (anchor.dataset.ifpReel && anchor.closest('#azzurro-top-ten')) {
+      capture('portfolio_reel_open', {project: 'overview', placement: 'top_ten', video_id: anchor.dataset.ifpReel});
+    }
     if (targetRole) capture('portfolio_role_select', {target_role: targetRole});
     if (targetCase) {
       const reel = anchor.closest('[data-reel]')?.dataset.reel;
