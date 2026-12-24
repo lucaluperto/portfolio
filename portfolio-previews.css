@@ -39,7 +39,16 @@
 .project-pair .cover { aspect-ratio: 16 / 9; }
 .cover-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
 .cover.cover-trio > img { position: static; min-width: 0; min-height: 0; object-position: center 40%; }
-.directory-more { margin-top: 18px; }
+.now-tile { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 20px 36px; margin-top: 18px; padding: clamp(20px, 2.6vw, 32px); border-radius: 20px; background: var(--ink); color: #fff; text-decoration: none; }
+.now-tile:hover { color: #fff; }
+.now-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.now-copy .kind { font-size: 14px; font-weight: 700; color: #ff9a88; }
+.now-copy b { font: 800 clamp(24px, 2.6vw, 34px)/1.12 var(--display); letter-spacing: -.03em; }
+.now-copy .tile-action { margin-top: 6px; color: #fff; }
+.now-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.now-list > span { padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,.09); font-weight: 700; line-height: 1.25; transition: background-color .25s; }
+.now-tile:hover .now-list > span { background: rgba(255,255,255,.16); }
+.now-list small { display: block; margin-top: 3px; font-size: 14px; font-weight: 400; color: #c6dde2; }
 
 /* clip cards: loop first, full video with sound on click */
 .clip-media { position: relative; align-self: stretch; min-width: 0; background: var(--ink); overflow: hidden; }
@@ -70,6 +79,8 @@
   .work-card { flex: 0 0 74%; scroll-snap-align: start; }
   .project-pair { grid-template-columns: minmax(0, 1fr); }
   .project-pair .project-tile { display: flex; }
+  .now-tile { grid-template-columns: minmax(0, 1fr); }
+  .now-list > span { padding: 12px; font-size: 15px; }
   .open-to { font-size: 15px; text-align: left; }
   .clip-play span { left: 6px; bottom: 6px; padding: 0 11px; font-size: 13px; }
 }

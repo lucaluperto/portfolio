@@ -1,0 +1,23 @@
+/* Current clients and AI workflows */
+.fl h2 { margin-top: 56px; }
+.fl-clients { display: grid; gap: 16px; margin-top: 20px; }
+.fl-client { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 12px 36px; padding: clamp(20px, 3vw, 32px); background: var(--surface); border: 1px solid var(--line-2); border-radius: 18px; }
+.fl-client h3 { margin: 4px 0 0; font: 800 clamp(24px, 2.8vw, 34px)/1.12 var(--display); letter-spacing: -.03em; }
+.fl-client .kind { margin: 0; font-size: 14px; font-weight: 700; color: var(--pencil-text); }
+.fl-client .fl-body > * + * { margin-top: 14px; }
+.fl-result { padding-top: 14px; border-top: 1px solid var(--line); }
+.fl-result b { display: block; font: 800 clamp(32px, 4vw, 48px)/1 var(--display); letter-spacing: -.04em; }
+.fl-result span { display: block; margin-top: 6px; font-size: 15px; color: var(--dim); }
+.fl-tools { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.fl-tools li { margin: 0; padding: 4px 11px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 14px; color: var(--ink); }
+.fl-flow { padding: clamp(20px, 3vw, 32px); border-radius: 18px; background: var(--panel); }
+.fl-flow + .fl-flow { margin-top: 16px; }
+.fl-flow h3 { margin: 0 0 6px; }
+.fl-steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 18px 0; padding: 0; }
+.fl-steps li { counter-increment: s; position: relative; margin: 0; padding: 14px; border-radius: 12px; background: var(--surface); font-size: 15px; line-height: 1.4; }
+.fl-steps li::before { content: counter(s); display: block; margin-bottom: 4px; font: 800 20px/1 var(--display); color: var(--blue); }
+.fl-steps li.me { background: var(--ink); color: #fff; }
+.fl-steps li.me::before { color: var(--pencil); }
+.fl-proof { margin: 14px 0 0; font-weight: 700; color: var(--ink) !important; }
+@media (max-width: 760px) { .fl-client { grid-template-columns: minmax(0, 1fr); } .fl-steps { grid-template-columns: minmax(0, 1fr); gap: 6px; } .fl-steps li { display: grid; grid-template-columns: 24px 1fr; padding: 12px 14px; } }
+.fl > p + .fl-flow { margin-top: 20px; }
