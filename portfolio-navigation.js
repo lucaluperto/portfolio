@@ -105,6 +105,24 @@
     }
   });
 
+  // Real plays only: the silent preview loops have no controls and are ignored.
+  const videoSteps = new WeakMap();
+  function captureVideo(event) {
+    const video = event.target;
+    if (!(video instanceof HTMLVideoElement) || !video.controls) return;
+    const done = videoSteps.get(video) || new Set();
+    if (done.has(event.type)) return;
+    const source = video.currentSrc || video.querySelector('source')?.src || '';
+    const id = video.closest('[data-reel]')?.dataset.reel || source.split('/').pop().replace(/\.mp4.*$/, '');
+    if (capture(event.type === 'ended' ? 'portfolio_video_complete' : 'portfolio_video_play', {
+      video_id: id,
+      placement: video.closest('[data-reel]') ? 'video_gallery' : 'case',
+      ...(video.closest('[data-reader-case]') ? {project: video.closest('[data-reader-case]').dataset.readerCase} : {})
+    })) videoSteps.set(video, done.add(event.type));
+  }
+  document.addEventListener('play', captureVideo, true);
+  document.addEventListener('ended', captureVideo, true);
+
   if (document.getElementById('creator-season')) {
     document.getElementById('creator-season')?.addEventListener('change', () => {
       capture('portfolio_archive_filter', {project: 'creator', filter_type: 'season'});

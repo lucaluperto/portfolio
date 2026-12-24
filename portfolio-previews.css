@@ -1,0 +1,79 @@
+/* Home previews: short silent loops, larger covers and one entrance per block. */
+.open-to { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); font-weight: 600; font-size: 16px; text-underline-offset: .24em; }
+.open-to i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--pencil); animation: open-to 2.4s ease-out infinite; }
+@keyframes open-to { 0% { box-shadow: 0 0 0 0 rgba(255,111,89,.55); } 70%, 100% { box-shadow: 0 0 0 12px rgba(255,111,89,0); } }
+
+.feature { padding: clamp(18px, 2.4vw, 30px); background: var(--surface); border: 1px solid var(--line-2); border-radius: 20px; }
+.feature-h { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 32px; margin-bottom: 20px; }
+.feature-h h3 { font: 800 clamp(26px, 3vw, 40px)/1.1 var(--display); }
+.feature-h p { color: var(--body); font-size: 17px; margin-top: 6px; }
+.feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.work-card { display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: var(--bg); color: var(--ink); text-decoration: none; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.work-card:hover { color: var(--ink); transform: translateY(-5px); box-shadow: 0 14px 30px rgba(15,42,51,.16); }
+.cover { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; background: var(--panel); }
+.cover > img, .cover > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+.work-card:hover .cover > img, .project-tile:hover .cover img { transform: scale(1.05); }
+.work-copy { display: flex; flex: 1; flex-direction: column; gap: 5px; padding: 14px 16px 16px; }
+.work-copy .kind { font-size: 13px; font-weight: 700; color: var(--pencil-text); }
+.work-copy b { font: 700 19px/1.2 var(--display); letter-spacing: -.02em; }
+.work-copy > span:not(.kind):not(.tile-action) { color: var(--body); font-size: 15px; line-height: 1.4; }
+.work-copy .tile-action { padding-top: 6px; font-size: 15px; }
+
+/* the lead chart is its own cover: bars rise once, the four weak weeks in coral */
+.cover-chart { display: flex; flex-direction: column; justify-content: flex-end; padding: 18px 16px 14px; background: var(--ink); color: #fff; }
+.cover-chart strong { font: 800 clamp(34px, 3.4vw, 46px)/1 var(--display); letter-spacing: -.04em; }
+.cover-chart small { font-size: 14px; margin-top: 4px; }
+.cover-chart svg { flex: 1; min-height: 0; width: 100%; margin-top: 14px; }
+.cover-chart rect { fill: #7fc4cf; transform-box: fill-box; transform-origin: bottom; }
+.cover-chart rect.low { fill: var(--pencil); }
+.anim-ready .work-card .cover-chart rect { transform: scaleY(0); }
+.anim-ready .feature.in .cover-chart rect { transform: none; transition: transform .7s var(--ease) calc(.25s + var(--i) * 55ms); }
+
+/* a readable email: the real picture under its real subject */
+.cover-mail { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-bottom: 0; border-radius: 14px 14px 0 0; }
+.cover-mail > span { padding: 16px 16px 14px; font-size: 14px; line-height: 1.4; color: var(--body); }
+.cover-mail > span b { display: block; margin-top: 2px; font: 700 17px/1.25 var(--sans); letter-spacing: 0; color: var(--ink); }
+.cover-mail > img { position: static; flex: 1; min-height: 0; object-position: 45% bottom; }
+
+.project-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.project-pair .cover { aspect-ratio: 16 / 9; }
+.cover-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.cover.cover-trio > img { position: static; min-width: 0; min-height: 0; object-position: center 40%; }
+.directory-more { margin-top: 18px; }
+
+/* clip cards: loop first, full video with sound on click */
+.clip-media { position: relative; align-self: stretch; min-width: 0; background: var(--ink); overflow: hidden; }
+.clip-media::before { content: ""; display: block; padding-top: 177.78%; }
+.clip-media > video { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+.clip-play { position: absolute; inset: 0; z-index: 2; padding: 0; border: 0; background: none; cursor: pointer; }
+.clip-play video { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+.clip-play span { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 14px/1 var(--sans); transition: background-color .2s; }
+.clip-play:hover span { background: var(--blue); }
+.clip-play:focus-visible { outline-offset: -4px; }
+
+.tl-logo:not(.has-img) { display: grid; place-items: center; }
+
+/* hero cards arrive one after the other, once */
+@media (min-width: 901px) {
+  .anim-ready .orbit .proj { animation: arrive .6s var(--ease) backwards; }
+  .anim-ready .orbit .p2 { animation-delay: .12s; }
+  .anim-ready .orbit .p3 { animation-delay: .24s; }
+  .anim-ready .orbit .p4 { animation-delay: .36s; }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(26px) scale(.94); } }
+
+@media (max-width: 1000px) { .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .feature { padding: 16px 0 16px 16px; }
+  .feature-h { padding-right: 16px; }
+  .feature-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; padding: 0 16px 6px 0; }
+  .work-card { flex: 0 0 74%; scroll-snap-align: start; }
+  .project-pair { grid-template-columns: minmax(0, 1fr); }
+  .project-pair .project-tile { display: flex; }
+  .open-to { font-size: 15px; text-align: left; }
+  .clip-play span { left: 6px; bottom: 6px; padding: 0 11px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .open-to i { animation: none; }
+  .work-card:hover, .work-card:hover .cover > img, .project-tile:hover .cover img { transform: none; }
+}

@@ -122,6 +122,7 @@
     var href = a.getAttribute('href') || '';
     if (/\.pdf($|\?)/i.test(href)) {
       cap('cv_download', { file: href, from: pageName });
+      if (window.posthog && typeof window.gtag === 'function') { window.gtag('event', 'cv_download', { from: pageName }); }
     } else if (href.indexOf('mailto:') === 0) {
       cap('contact_click', { channel: 'email', from: pageName });
     } else if (href.indexOf('linkedin.com') > -1) {
@@ -204,6 +205,7 @@
           from: (location.pathname.split('/').pop() || 'index.html'),
           source: src
         });
+        if (typeof window.gtag === 'function') { window.gtag('event', 'generate_lead', { method: 'contact_form' }); }
       }
     }).catch(function () {
       btn.disabled = false;

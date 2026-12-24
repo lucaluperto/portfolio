@@ -47,14 +47,19 @@
   // un no non lascia in giro quello che un si' precedente aveva scritto
   function purge() {
     try {
+      var host = location.hostname.replace(/^www\./, '');
       document.cookie.split(';').forEach(function (c) {
         var n = c.split('=')[0].trim();
-        if (n.indexOf('ph_') === 0) {
-          document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+        if (n.indexOf('ph_') === 0 || n === '_ga' || n.indexOf('_ga_') === 0) {
+          ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
+            document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+          });
         }
       });
-      Object.keys(localStorage).forEach(function (k) {
-        if (k.indexOf('ph_') === 0) { localStorage.removeItem(k); }
+      [localStorage, sessionStorage].forEach(function (store) {
+        Object.keys(store).forEach(function (k) {
+          if (k.indexOf('ph_') === 0) { store.removeItem(k); }
+        });
       });
     } catch (e) {}
   }
@@ -117,7 +122,8 @@
     syncLink();
     var c = read();
     if (c === 'yes') { start(); }
-    else if (c !== 'no') { ask(); }
+    else if (c === 'no') { purge(); }   // clears what a tracker rewrote while the page was closing
+    else { ask(); }
   }
 
   if (document.readyState === 'loading') {
