@@ -1,0 +1,78 @@
+/* Job radar: five rings, one dot per career page or job ad. The ring in focus lights up. */
+.radar { --r-dim: .16; position: relative; width: 100%; aspect-ratio: 1; margin: 0; }
+.radar svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.radar .ring { fill: none; stroke: rgba(255,255,255,.14); stroke-width: 1; transition: stroke .5s, stroke-width .5s; }
+.radar .dot { fill: #7fc4cf; opacity: var(--r-dim); transform-box: fill-box; transform-origin: center; transition: opacity .5s calc(var(--a) * .5s), fill .5s, transform .5s var(--ease); }
+.radar .hold { fill: none; stroke: #ff9a88; stroke-width: 1.6; }
+.radar .core { fill: #fff; opacity: .35; transition: opacity .5s, fill .5s; }
+.radar .me { fill: var(--ink); font: 800 13px var(--display); text-anchor: middle; }
+.radar .sweep { position: absolute; inset: 2%; border-radius: 50%; background: conic-gradient(from 0deg, rgba(127,196,207,0) 0 78%, rgba(127,196,207,.38) 100%); animation: sweep 7s linear infinite; pointer-events: none; }
+@keyframes sweep { to { transform: rotate(1turn); } }
+.radar[data-level="0"] .dot { opacity: .8; }
+.radar[data-level="1"] .g1 .dot, .radar[data-level="2"] .g2 .dot, .radar[data-level="3"] .g3 .dot { opacity: 1; }
+.radar[data-level="1"] .g1 .ring, .radar[data-level="2"] .g2 .ring, .radar[data-level="3"] .g3 .ring, .radar[data-level="4"] .g4 .ring { stroke: #7fc4cf; stroke-width: 2; }
+.radar[data-level="2"] .g2 .dot, .radar[data-level="3"] .g3 .dot { transform: scale(1.35); }
+.radar .g4 .dot { fill: var(--pencil); }
+.radar[data-level="4"] .g4 .dot, .radar[data-level="5"] .g4 .dot { opacity: 1; transform: scale(1.7); }
+.radar[data-level="0"] .core, .radar[data-level="5"] .core { opacity: 1; }
+.radar[data-level="5"] .core { fill: var(--pencil); }
+.radar[data-level="5"] .g4 .dot { transform: translate(var(--to-x), var(--to-y)) scale(1.2); transition-duration: .5s, .5s, 1s; }
+
+/* stage: the radar stays in view while the levels scroll beside it */
+.page:has(.rs) { overflow: clip; }   /* hidden would stop the radar from staying in view */
+.rs { background: var(--ink); color: #fff; margin-top: 40px; }
+.rs-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); }
+.rs-view { position: sticky; top: 0; align-self: start; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+.rs-view .radar { width: min(100%, 68vh); margin-inline: auto; }
+.rs-ctrl { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.rs-ctrl button { min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.35); background: none; color: #fff; font: 700 15px var(--sans); cursor: pointer; transition: background-color .25s, border-color .25s; }
+.rs-ctrl button:hover { border-color: #fff; }
+.rs-ctrl button[aria-current="true"] { background: var(--pencil); border-color: var(--pencil); color: var(--ink); }
+.rs-ctrl .rs-play { padding: 0 18px; background: #fff; border-color: #fff; color: var(--ink); }
+.rs :focus-visible { outline-color: #fff; }
+.rl { min-height: 86vh; display: flex; flex-direction: column; justify-content: center; gap: 14px; opacity: .38; transition: opacity .4s; }
+.rl.on, .no-js .rl { opacity: 1; }
+.rl .kind { margin: 0; font-weight: 700; font-size: 16px; color: #ff9a88; }
+.case-page .rl h2 { margin: 0; color: #fff; font-size: clamp(26px, 3vw, 40px); max-width: 15ch; }
+.rl .big-n { font: 800 clamp(60px, 9vw, 120px)/.9 var(--display); letter-spacing: -.06em; }
+.rl .big-n small { display: block; margin-top: 12px; font: 600 18px/1.35 var(--sans); letter-spacing: 0; color: #c6dde2; }
+.case-page .rl p:not(.kind) { max-width: 40ch; color: #dbe8eb; }
+
+/* app logos */
+.apps { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+.apps li { display: inline-flex; align-items: center; gap: 8px; margin: 0 !important; padding: 7px 12px 7px 8px; border-radius: 10px; background: #fff; border: 1px solid var(--line-2); color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1.2; }
+.apps img { width: 22px; height: 22px; object-fit: contain; flex: none; }
+.apps.icons li { padding: 7px; }
+
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.rules > div { padding: 22px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line-2); }
+.case-page .rules h3 { margin: 0 0 8px; font-size: 20px; }
+.rules p { font-size: 16px; line-height: 1.45; }
+
+/* tile: a small radar that steps through the levels by itself */
+.radar-tile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 340px); align-items: center; gap: 24px 48px; margin-top: 18px; padding: clamp(20px, 2.8vw, 36px); overflow: hidden; border-radius: 20px; background: var(--ink); color: #fff !important; text-decoration: none; }
+.radar-tile .rt-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.radar-tile .kind { font-size: 14px; font-weight: 700; color: #ff9a88; }
+.radar-tile .rt-copy > b { color: #fff; font: 800 clamp(26px, 3.2vw, 42px)/1.08 var(--display); letter-spacing: -.035em; }
+.radar-tile .rt-copy > span:not(.kind):not(.tile-action):not(.rt-now) { color: #dbe8eb; font-size: 17px; line-height: 1.45; }
+.radar-tile .tile-action { margin-top: 4px; color: #fff; }
+.rt-now { display: grid; min-height: 3.2em; align-content: center; font-size: 16px; font-weight: 600; color: #c6dde2; }
+.rt-now b { font: 800 30px/1.1 var(--display); letter-spacing: -.04em; color: #fff; }
+
+@media (max-width: 860px) {
+  .rs-in { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .rs-view { z-index: 2; height: auto; gap: 8px; padding: 12px 0 10px; background: var(--ink); box-shadow: 0 14px 18px -8px var(--ink); }
+  .rs-view .radar { width: min(66vw, 40svh); }
+  .rs-ctrl button { min-width: 44px; padding: 0 8px; font-size: 14px; }
+  .rs-ctrl { gap: 5px; flex-wrap: nowrap; }
+  .rs-ctrl .rs-play { padding: 0 12px; }
+  .rl { min-height: 56svh; padding-block: 24px; scroll-margin-top: calc(40svh + 60px); justify-content: flex-start; }
+  .rules { grid-template-columns: minmax(0, 1fr); }
+  .radar-tile { grid-template-columns: minmax(0, 1fr); }
+  .radar-tile .radar { max-width: 300px; margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .radar .sweep { animation: none; opacity: 0; }
+  .radar .dot, .rl { transition: none; }
+}
+.page:has(.rs) .lede { margin-top: 18px; }
