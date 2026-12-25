@@ -77,6 +77,9 @@
     });
   }
 
+  // The animated opening of the home page (opening.js) reports choices here.
+  document.addEventListener('portfolio:opening', ({detail: {event, ...properties}}) => capture(event, properties));
+
   document.addEventListener('click', event => {
     const anchor = event.target.closest('a[href]');
     if (!anchor || page === 'feedback') return;
@@ -91,7 +94,8 @@
       const reel = anchor.closest('[data-reel]')?.dataset.reel;
       capture('portfolio_project_select', {
         target_project: targetCase,
-        ...(reel ? {placement: 'video_gallery', video_id: reel} : {})
+        ...(reel ? {placement: 'video_gallery', video_id: reel} : {}),
+        ...(anchor.closest('.opening') ? {placement: 'opening'} : {})
       });
     }
     if (anchor.matches('[data-feedback-link]')) capture('portfolio_feedback_open');

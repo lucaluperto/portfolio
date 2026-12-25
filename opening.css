@@ -1,0 +1,76 @@
+/* Animated opening of the home page: Luca is the sun, the projects are the planets.
+   Colours and type come from b2.css and palettes.css. */
+.opening { --d: 440px; --cy: 300px; padding-top: 18px; padding-bottom: 20px; }
+.opening h1 { margin: 0 auto; text-align: center; font-weight: 800; font-size: clamp(36px, 5.6vw, 70px); line-height: 1.04; letter-spacing: -.045em; max-width: 13em; text-wrap: balance; }
+.opening h1 em { font-style: normal; color: var(--name); }
+
+.op-stage { position: relative; height: 650px; margin-top: 14px; scroll-margin-top: 72px; }
+.op-sun { position: absolute; z-index: 1; left: calc(50% - var(--d) / 2); top: calc(var(--cy) - var(--d) / 2); width: var(--d); height: var(--d); border-radius: 50%; background: var(--pencil); }
+.op-sky { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.op-sky.back { z-index: 2; }
+.op-sky.front { z-index: 6; }
+.op-sky path { fill: none; stroke: var(--line-2); stroke-width: 1.5; }
+.op-sky line { stroke: var(--blue); stroke-width: 1.5; stroke-dasharray: 2 7; stroke-linecap: round; transition: stroke-width .25s, opacity .25s; }
+.op-sky line.near { stroke: var(--name); stroke-width: 3; stroke-dasharray: none; }
+
+/* He walks in on a flat floor; then the floor closes into the lower edge of the sun. */
+.op-floor { position: absolute; z-index: 5; top: -60px; height: calc(var(--cy) + var(--d) / 2 + 60px); left: calc(50% - 50vw); width: 100vw; pointer-events: none; clip-path: inset(0 0% 0 0% round 0 0 0 0); }
+.op-lit .op-floor { clip-path: inset(0 calc(50% - var(--d) / 2) 0 calc(50% - var(--d) / 2) round 0 0 calc(var(--d) / 2) calc(var(--d) / 2)); transition: clip-path .5s; }
+.op-man { position: absolute; left: 50%; bottom: -34px; width: calc(var(--d) * 1.24); margin-left: calc(var(--d) * -.62); padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; transform-origin: 50% 100%; }
+.op-man img { display: block; width: 100%; height: auto; }
+
+.op-planet { position: absolute; left: 0; top: 0; display: none; flex-direction: column; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; line-height: 1.25; text-align: center; white-space: nowrap; cursor: pointer; }
+.op-planet img { width: 68px; height: 68px; box-sizing: border-box; border: 4px solid #fff; border-radius: 50%; background: #fff; object-fit: cover; box-shadow: 0 8px 22px rgba(15,42,51,.2); transition: border-color .2s; }
+.op-planet:hover img, .op-planet:focus-visible img { border-color: var(--pencil); }
+.op-planet span { padding: 4px 11px 5px; border-radius: 10px; background: #fff; font-size: 16px; box-shadow: 0 3px 10px rgba(15,42,51,.1); }
+.op-planet b { font-weight: 700; }
+.op-planet small { display: block; font-size: 14px; color: var(--dim); }
+
+.op-hello { position: absolute; z-index: 8; top: 30px; left: calc(50% + 130px); margin: 0; padding: 8px 18px; border: 2px solid var(--ink); border-radius: 20px 20px 20px 4px; background: #fff; color: var(--ink); font: 700 20px/1.3 var(--display); transition: opacity .3s; }
+.op-hello:empty { opacity: 0; }
+
+/* The card a planet opens into. The whole card leads to the project page. */
+.op-card { position: relative; overflow: hidden; border-radius: 24px; background: #fff; color: var(--ink); font-size: 17px; line-height: 1.45; box-shadow: 0 18px 50px rgba(15,42,51,.24); }
+.op-cover { display: flex; gap: 3px; height: 150px; background: var(--panel); }
+.op-cover img { flex: 1 1 0; min-width: 0; width: 100%; height: 100%; object-fit: cover; }
+.op-text { position: relative; padding: 40px 22px 18px; }
+.op-logo { position: absolute; left: 20px; top: -34px; width: 64px; height: 64px; box-sizing: border-box; border: 4px solid #fff; border-radius: 50%; background: #fff; object-fit: cover; }
+.op-card h2 { margin: 0; font: 800 25px/1.15 var(--display); letter-spacing: -.035em; }
+.op-card p { margin: 10px 0 0; color: var(--body); font-size: inherit; }
+.op-card .op-num { color: var(--ink); }
+.op-card .op-num strong { font: 800 21px/1.2 var(--display); letter-spacing: -.03em; }
+.op-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.op-tags li { padding: 3px 9px; border-radius: 6px; background: #ffd9d2; font-size: 15px; font-weight: 600; }
+.op-card a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.op-card a::after { content: ""; position: absolute; inset: -150px 0 0; }
+.op-card:hover a { color: var(--pencil-text); }
+.op-close { position: absolute; z-index: 2; top: 10px; right: 10px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; }
+.op-close svg { display: block; margin: auto; }
+.opening :is(button, a):focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.opening .op-planet:focus-visible { border-radius: 16px; }
+
+/* Without the script the cards are a plain list under the portrait. */
+.op-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+.opening:not(.op-on) .op-close { display: none; }
+.op-on .op-planet { display: flex; }
+.op-on .op-cards { display: contents; }
+.op-on .op-card { position: absolute; z-index: 9; left: 0; top: 0; width: 370px; visibility: hidden; opacity: 0; transform: scale(.16); transition: transform .42s cubic-bezier(.3, 1.25, .5, 1), opacity .16s, visibility 0s .42s; }
+.op-on .op-card.on { visibility: visible; opacity: 1; transform: none; transition: transform .42s cubic-bezier(.3, 1.25, .5, 1), opacity .16s; }
+
+@media (max-width: 720px) {
+  .opening { --d: 250px; --cy: 235px; }
+  .op-stage { height: 520px; }
+  .op-planet { gap: 3px; }
+  .op-planet img { width: 54px; height: 54px; border-width: 3px; }
+  .op-planet span { padding: 2px 8px 3px; font-size: 14px; }
+  .op-planet small { display: none; }
+  .op-man { bottom: -22px; }
+  .op-hello { top: 8px; left: calc(50% + 62px); padding: 5px 13px; font-size: 17px; }
+  .op-on .op-card { width: 100%; }
+  .op-cover { height: 120px; }
+}
+@media (prefers-reduced-motion: reduce) { .op-on .op-card, .op-on .op-card.on, .op-lit .op-floor { transition: none; } }
+
+/* The portrait waits for the script, and shows by itself if the script never arrives. */
+.js .opening:not(.op-on) .op-man { opacity: 0; animation: op-late 0s 3s forwards; }
+@keyframes op-late { to { opacity: 1; } }
