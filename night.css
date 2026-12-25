@@ -1,0 +1,77 @@
+/* Night stage: the case opens like the home page and the work itself draws the chart. */
+.night { position: relative; margin-inline: calc(50% - 50vw); padding: clamp(24px, 3.6vw, 52px) max(16px, calc(50vw - 544px)); color: #fff;
+  background: radial-gradient(60% 55% at 80% 36%, rgba(47,125,140,.5), transparent 70%), radial-gradient(45% 50% at 10% 74%, rgba(255,111,89,.27), transparent 70%), #0f2129; }
+.case-page .night .eyebrow, .case-page .night .eyebrow a { color: #d3e3e7; }
+.case-page .night .eyebrow { margin: 0; font-size: 15px; letter-spacing: 0; text-transform: none; }
+.case-page .night :is(h2, h3) { max-width: none; margin: 8px 0 0; color: #fff; font: 800 clamp(30px, 5vw, 64px)/1.03 var(--display); letter-spacing: -.045em; text-wrap: balance; }
+.case-page .night h3 { font-size: clamp(27px, 4vw, 50px); }
+.case-page .night p { max-width: none; color: #d3e3e7; font-size: 19px; line-height: 1.45; }
+.case-page .night .night-lede { margin: 12px 0 0; }
+.case-page .night strong, .case-page .night b { color: #fff; }
+.case-page .night .night-note { margin: 20px 0 0; font-size: 16px; }
+
+/* each video is a column: its height is the click rate */
+.vbars, .vnames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2vw, 26px); }
+.vbars { align-items: end; margin-top: 24px; border-bottom: 3px solid #fff; }
+.case-page .vbar strong { display: block; margin-bottom: 8px; font: 800 clamp(27px, 6.2vw, 80px)/1 var(--display); letter-spacing: -.055em; }
+.case-page .vbar.win strong { color: #ff8d7b; }
+.vplay { position: relative; display: block; overflow: hidden; height: calc(var(--v) * var(--unit, clamp(72px, 23vw, 160px))); border-radius: 14px 14px 0 0; background: #20363f; }
+.vplay video { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-height: none !important; aspect-ratio: auto !important; border-radius: 0 !important; object-fit: cover; }
+.vplay span { position: absolute; left: 10px; bottom: 10px; padding: 8px 14px; border-radius: 99px; background: #0f2129; color: #fff; font: 700 15px/1.2 var(--sans); }
+.vplay:hover span { background: var(--pencil); color: #0f2129; }
+.vplay:focus-visible { outline: 3px solid var(--pencil); outline-offset: 3px; }
+.vnames { margin-top: 10px; }
+.case-page .vnames p { margin: 0; font-size: 17px; line-height: 1.35; }
+.vnames b { display: block; }
+.go .vbars .vplay { height: 0; }
+.go .vbars.seen .vplay { height: calc(var(--v) * var(--unit, clamp(72px, 23vw, 160px))); transition: height 1.1s cubic-bezier(.2,.8,.2,1); }
+.go .vbars.seen .vbar:nth-child(2) .vplay { transition-delay: .12s; } .go .vbars.seen .vbar:nth-child(3) .vplay { transition-delay: .24s; }
+
+/* wide screens: the question on the left, the answer on the right, in one view */
+@media (min-width: 900px) {
+  .night-split { display: grid; grid-template-columns: minmax(0, 3.5fr) minmax(0, 6.5fr); gap: 48px; align-items: center; }
+  .case-page .night-split h2 { font-size: clamp(38px, 4.3vw, 56px); }
+  .case-page .night-split .night-lede { margin-top: 18px; font-size: 20px; }
+  .night-split .vbars { margin-top: 0; }
+  .night-split .vbars, .night-split .vnames { gap: 18px; }
+  .case-page .night-split .vbar strong { font-size: clamp(38px, 4.4vw, 58px); }
+  .night-split { --unit: clamp(128px, 12.4vw, 160px); }
+}
+
+/* the story, without boxes */
+.story-open { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 24px 48px; padding-block: clamp(18px, 2.6vw, 34px); }
+.case-page .story-open h3 { margin: 0 0 6px; font: 800 24px/1.2 var(--display); letter-spacing: -.03em; }
+.case-page .story-open :is(p, li) { margin: 0; color: var(--ink); font-size: 18px; line-height: 1.45; }
+.story-open ol { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.story-open li b { display: block; }
+
+/* planets: the area is the money */
+.planets { position: relative; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 14px clamp(8px, 2vw, 26px); align-items: center; justify-items: center; margin-top: 26px; text-align: center; --big: clamp(150px, 24vw, 290px); }
+.planets > svg { position: absolute; left: 0; top: 0; width: 100%; height: var(--big); overflow: visible; }
+.planets > svg path { fill: none; stroke: rgba(207,230,234,.45); stroke-width: 1.5; }
+.planet { position: relative; grid-row: 1; width: calc(var(--s) * var(--big)); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #20363f; outline: 2px solid rgba(255,255,255,.8); outline-offset: 3px; }
+.planet.win { outline: 4px solid var(--pencil); }
+.planet video { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-height: none !important; aspect-ratio: auto !important; border-radius: 0 !important; object-fit: cover; }
+.case-page .planets p { align-self: start; margin: 0; font-size: 17px; line-height: 1.35; }
+.case-page .planets p strong { display: block; font: 800 clamp(26px, 3.6vw, 46px)/1.1 var(--display); letter-spacing: -.045em; }
+.go .planet { transform: scale(0); }
+.go .planets.seen .planet { transform: none; transition: transform .9s cubic-bezier(.2,.9,.2,1.1); }
+.go .planets.seen .planet:nth-of-type(2) { transition-delay: .15s; } .go .planets.seen .planet:nth-of-type(3) { transition-delay: .3s; }
+
+/* the whole ad, with sound */
+.player { width: fit-content; padding: 0; border: 0; border-radius: 18px; background: #0f2129; overflow: hidden; max-width: 94vw; max-height: 92dvh; }
+.player::backdrop { background: rgba(8,20,26,.86); }
+.player video { display: block; aspect-ratio: 9 / 16; width: auto; max-width: 94vw; height: min(80dvh, 760px); margin: auto; }
+.player button { display: block; width: 100%; min-height: 48px; border: 0; background: var(--pencil); color: #0f2129; font: 700 17px var(--sans); cursor: pointer; }
+
+@media (max-width: 720px) {
+  .case-page .night p { font-size: 16px; }
+  .case-page .night .eyebrow, .case-page .night .night-note { font-size: 14px; }
+  .vbars { margin-top: 16px; }
+  .vplay { border-radius: 10px 10px 0 0; }
+  .vplay span { left: 50%; bottom: 8px; padding: 8px 11px; font-size: 14px; white-space: nowrap; transform: translateX(-50%); }
+  .case-page .vnames p, .case-page .planets p { font-size: 14px; }
+  .story-open { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .case-page .story-open h3 { margin-bottom: 2px; font-size: 20px; }
+  .case-page .story-open :is(p, li) { font-size: 16px; }
+}

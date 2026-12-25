@@ -65,7 +65,7 @@
   // open goes from 0, the free galaxy, to 1, the smaller system standing on the card
   function layout() {
     const phone = small.matches, wideX = w / 2 - 80;
-    const free = phone ? {cy: 196, d: 218, rx: w / 2 - 36, ry: 162, end: 432} : {cy: 268, d: 390, rx: Math.min(wideX, 520), ry: 222, end: 590};
+    const free = phone ? {cy: 178, d: 204, rx: w / 2 - 36, ry: 148, end: 398} : {cy: 248, d: 356, rx: Math.min(wideX, 520), ry: 204, end: 552};
     const card = phone ? {cy: 162, d: 204, rx: w / 2 - 34, ry: 132} : {cy: 196, d: 280, rx: Math.min(wideX, 470), ry: 160};
     card.end = card.cy + card.ry + tall + 12;
     for (const k in free) orbit[k] = mix(free[k], card[k], open);
