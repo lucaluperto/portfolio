@@ -10,6 +10,12 @@
       target.play().catch(() => {});
     }), {threshold: 0.35});
     loops.forEach(video => observer.observe(video));
+    // iPhones in Low Power Mode refuse to start a video by themselves: the first touch does it
+    const retry = () => loops.forEach(video => {
+      const box = video.getBoundingClientRect();
+      if (video.src && video.paused && box.width && box.bottom > 0 && box.top < innerHeight) video.play().catch(() => {});
+    });
+    document.addEventListener('touchend', retry, {passive: true});
   }
 
   document.querySelectorAll('.clip-play').forEach(button => button.addEventListener('click', () => {
