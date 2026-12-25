@@ -59,7 +59,6 @@ a.ext::after { content: "\2197"; margin-left: .18em; font-size: .72em; font-fami
   .cl-head { margin-top: 36px; }
   .cl-copy .num { padding-top: 6px; }
   .radar-tile { gap: 18px; }
-  .radar-tile .radar { max-width: 230px; }
 
   .tl-line { display: none; }
   .timeline li { position: relative; }
@@ -106,7 +105,8 @@ a.ext::after { content: "\2197"; margin-left: .18em; font-size: .72em; font-fami
   .ch-ctrl { width: 100%; }
   .ch-ctrl .ch-play { flex: 1; }
   .ch-screen { margin-top: 10px; }
-  .ch-screen canvas { height: 176px; }
+  .ch-screen canvas { height: 262px; }
+  .crew { gap: 10px; font-size: 16px; }
   .ch-now { margin-top: 14px; touch-action: pan-y; }
   .ch-now article { gap: 12px; align-content: start; }
   .ch .big-n { font-size: 46px; }

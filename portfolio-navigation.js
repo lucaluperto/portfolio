@@ -99,6 +99,7 @@
       });
     }
     if (anchor.matches('[data-feedback-link]')) capture('portfolio_feedback_open');
+    if (target.hostname.endsWith('substack.com')) capture('portfolio_substack_click', {placement: anchor.dataset.substack || 'post'});
     if (anchor.dataset.portfolioContact || target.protocol === 'mailto:' ||
         target.hostname === 'www.linkedin.com') {
       capture('portfolio_contact_click', {channel: target.protocol === 'mailto:' ? 'email' : 'linkedin'});

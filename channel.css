@@ -11,8 +11,8 @@
 .ch-ctrl button:hover { border-color: #fff; }
 .ch-ctrl .ch-play { min-width: 104px; background: #fff; border-color: #fff; color: var(--ink); }
 .ch-screen { position: relative; margin-top: 16px; }
-.ch-screen canvas { display: block; width: 100%; height: clamp(230px, 38vh, 380px); }
-.ch-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.ch-screen canvas { display: block; width: 100%; height: clamp(290px, 44vh, 460px); }
+.ch-tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
 .ch-tabs button { position: relative; min-height: 52px; padding: 12px 4px 6px; border: 0; background: none; color: #c6dde2; font: 700 16px/1.2 var(--sans); text-align: left; cursor: pointer; }
 .ch-tabs button::before, .ch-tabs button::after { content: ""; position: absolute; left: 0; top: 0; height: 5px; width: 100%; border-radius: 5px; background: rgba(255,255,255,.2); }
 .ch-tabs button::after { width: 0; background: var(--pencil); }
@@ -20,9 +20,10 @@
 .ch-tabs button[aria-current="true"] { color: #fff; }
 .ch-tabs button[aria-current="true"]::after { width: 100%; }
 .ch.playing .ch-tabs button[aria-current="true"]::after { animation: fill var(--t) linear; }
+.ch.reading .ch-tabs button[aria-current="true"]::after { animation: none !important; }
 @keyframes fill { from { width: 0; } }
 .ch-now { display: grid; margin-top: 26px; }
-.ch-now article { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px 48px; align-items: start; }
+.ch-now article { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px 44px; align-items: start; }
 .ch.ready .ch-now article { visibility: hidden; opacity: 0; transform: translateY(12px); }
 .ch.ready .ch-now article.on { visibility: visible; opacity: 1; transform: none; transition: opacity .45s, transform .45s var(--ease); }
 .ch .big-n { font: 800 clamp(52px, 7vw, 96px)/.92 var(--display); letter-spacing: -.06em; }
@@ -32,6 +33,19 @@
 .ch-why { padding: 18px 20px; border-radius: 16px; background: rgba(255,255,255,.08); }
 .case-page .ch-why h3 { margin: 0 0 6px; color: #ff9a88; font: 700 16px/1.3 var(--sans); letter-spacing: 0; }
 .ch .apps { margin-top: 16px; }
+/* who works at this step: a script, an AI agent or me */
+.case-page .ch :is(.crew, .day) li { color: #dbe8eb; }
+.case-page .ch .who b { color: #fff; }
+.crew { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; color: #dbe8eb; font-size: 17px; line-height: 1.45; }
+.crew li { margin: 0 !important; }
+.who { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 2px; color: #fff; }
+.who i { padding: 2px 9px; border-radius: 6px; font-size: 14px; font-style: normal; font-weight: 700; }
+.k-sc { background: rgba(127,196,207,.22); color: #bfe4ea; }
+.k-ai { background: #ff9a88; color: var(--ink); }
+.k-me { background: #fff; color: var(--ink); }
+.day { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; color: #dbe8eb; font-size: 16px; line-height: 1.4; }
+.day li { position: relative; margin: 0 !important; padding-left: 18px; }
+.day li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 2px; background: #ff9a88; }
 .ch:not(.ready) .ch-now article { grid-area: auto; padding-block: 28px; border-top: 1px solid rgba(255,255,255,.2); }
 .ch:not(.ready) :is(.ch-ctrl, .ch-screen, .ch-tabs) { display: none; }
 
@@ -43,7 +57,7 @@
 
 @media (max-width: 900px) {
   .ch-now article { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .ch-screen canvas { height: 210px; }
+  .ch-screen canvas { height: 330px; }
   .ch-tabs { gap: 5px; }
   .ch-tabs button { min-height: 44px; font-size: 14px; text-align: center; padding-inline: 0; }
   .ch-tabs button span { display: none; }
