@@ -44,6 +44,16 @@
   root.querySelector('.ch-prev').addEventListener('click', () => jump(at - 1));
   root.querySelector('.ch-next').addEventListener('click', () => jump(at + 1));
   play.addEventListener('click', () => setPlaying(!playing));
+  onSwipe(root.querySelector('.ch-now'), way => jump(at + way));
+
+  function onSwipe(element, move) {
+    let x, y;
+    element.addEventListener('touchstart', event => { x = event.touches[0].clientX; y = event.touches[0].clientY; }, {passive: true});
+    element.addEventListener('touchend', event => {
+      const dx = event.changedTouches[0].clientX - x, dy = event.changedTouches[0].clientY - y;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
+    }, {passive: true});
+  }
 
   const half = x => {
     const size = h * .34;

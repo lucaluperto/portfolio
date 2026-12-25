@@ -83,10 +83,9 @@
     w.setAttribute('aria-label', 'Cookies');
     w.innerHTML =
       '<p class="consent-h">Cookies</p>' +
-      '<p>This site uses cookies and similar technologies to measure traffic and to ' +
-      'record browsing sessions using PostHog and Google Analytics. Analytics only: no advertising, no profiling, ' +
-      'no data sold or shared with third parties. Processing takes place in the European ' +
-      'Union for PostHog. Google processes analytics under its privacy terms. You can change your choice at any time from the link in the footer.</p>' +
+      '<p>With your consent, PostHog and Google Analytics use cookies to measure visits and record browsing sessions. ' +
+      'No advertising, no profiling, no data sold. PostHog processes data in the EU, Google under its privacy terms. ' +
+      'You can change your choice from the footer.</p>' +
       '<div class="consent-b">' +
       '<button type="button" data-a="no">Reject</button>' +
       '<button type="button" class="yes" data-a="yes">Accept</button>' +

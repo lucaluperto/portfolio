@@ -1,0 +1,139 @@
+/* Phone layout, loaded last on every page. Desktop rules stay in their own files. */
+
+/* a paragraph never touches the heading above it, on any screen */
+.case-page h1 + p, .case-page h1 + .lede { margin-top: 14px; }
+.case-page h2 + p { margin-top: 10px; }
+.ad-gallery .ad-objective strong { color: #fff; }
+#azzurro-top-ten .ifp-play { top: 50%; }   /* these covers already carry a play sign */
+
+@media (max-width: 700px) {
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+  .page { overflow: clip !important; }   /* hidden would stop the bar from sticking */
+
+  /* one row that stays at the top: my logo, then the menu */
+  header.site { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 94%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); }
+  header.site .w { flex-wrap: nowrap; gap: 8px; min-height: 60px; padding-block: 8px; }
+  header.site .name { flex: none; width: 44px; height: 44px; border-radius: 11px; background: #181812 url(/media/clients/logos/luca.svg) center / 27px no-repeat; font-size: 0; }
+  header.site nav { flex: 1; flex-wrap: nowrap; justify-content: flex-end; gap: 0; font-size: 16px; }
+  header.site nav a:not(.pill) { padding-inline: 7px; text-decoration: none; }
+  header.site nav .pill { min-height: 44px; margin-left: 5px; padding-inline: 14px; font-size: 16px; }
+
+  .case-page { padding-top: 0; }
+  .crumbs { padding-top: 6px; }
+  footer.site { margin-top: 0; }
+
+  /* first visit: the cookie choice leaves the opening readable */
+  .consent { left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); width: auto; padding: 14px 16px; border-radius: 16px; }
+  .consent-h { display: none; }
+  .consent p { margin-bottom: 10px; line-height: 1.4; }
+  .consent-b button { min-height: 44px; }
+
+  /* nothing smaller than 14px */
+  .eyebrow, .tg-label, .tile-sub, .work-copy .kind { font-size: 14px !important; letter-spacing: .04em; }
+  .ifp-results small, .ifp-story .ifp-source-note, .ifp-results dt,
+  .ifp-story .ifp-reel-place, .ifp-story .ifp-interactions, .ifp-reel time, .ifp-story .ifp-view-count, .ifp-watch, .ifp-rank,
+  .ifp-story .ifp-reel-copy > p:not([class]), .ifp-tool, .ifp-step-number, .ifp-workflow p, .ifp-branded-metrics dt,
+  .case-page table, .case-page th, .case-page td, .case-page small, .case-page figcaption span { font-size: 14px !important; }
+  .orbit .proj-k, .orbit .proj-d, .orbit-action { font-size: 14px !important; line-height: 1.3; }
+  .case-page th { letter-spacing: 0; text-transform: none; }
+  .case-page td:first-child { white-space: nowrap; }
+
+  /* home */
+  .hello-pill { padding-block: 4px; }
+  .hero-cta { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; width: 100%; }
+  .hero-cta .pill { padding-inline: 8px; }
+  .open-to { justify-content: center; margin-inline: 4px; }
+  .portrait-wrap { max-width: 330px !important; }
+  .orbit .proj { min-height: 148px; }
+  .feature-h .tile-action, .cl-head .tile-action { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; }
+  .cl-head { margin-top: 36px; }
+  .cl-copy .num { padding-top: 6px; }
+  .radar-tile { gap: 18px; }
+  .radar-tile .radar { max-width: 230px; }
+
+  .tl-line { display: none; }
+  .timeline li { position: relative; }
+  .timeline li:not(:last-child)::before { content: ""; position: absolute; left: 23px; top: 54px; bottom: -16px; width: 3px; border-radius: 3px; background: var(--pencil); }
+
+  .tool-groups { gap: 18px; }
+  .tool-group { padding: 0; background: none; }
+  .tool-row { gap: 7px; }
+  .tool { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px 6px 7px; font-size: 14px; box-shadow: none; }
+  .tool img { width: 20px; height: 20px; }
+  .tool:not(:has(img)) { padding-left: 10px; }
+
+  /* Reels: swipe sideways, the next cover always peeks in */
+  .ifp-reels, .ifp-reels.six { display: flex; gap: 14px; margin-inline: -18px; padding: 0 18px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 18px; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .ifp-reels::-webkit-scrollbar { display: none; }
+  .ifp-reel { flex: 0 0 62%; scroll-snap-align: start; }
+  .ifp-story .ifp-reel h3, .ifp-reel h3 { min-height: 0 !important; font-size: 18px !important; }
+  .ifp-story .ifp-reel-copy > p:not([class]) { min-height: 0 !important; }
+  .ifp-section-heading { margin-bottom: 18px; }
+  .ifp-results dl, .ifp-results.four dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+  .ifp-results dl > div { display: block; }
+  .ifp-results dd { margin: 4px 0; font-size: 36px; }
+  .ifp-results dl > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .ifp-section { margin-top: 48px; }
+  .ifp-story .ifp-context { margin-top: 14px; }
+
+  /* client pages */
+  .cl-top { gap: 22px; }
+  .project-story .cl-section, .cl-section { margin-top: 52px; }
+  .steps4 { gap: 0; margin-top: 16px; }
+  .steps4 li { position: relative; padding: 16px 0 16px 46px; border: 0; border-top: 1px solid var(--line-2); border-radius: 0; background: none; }
+  .steps4 li::before { position: absolute; left: 4px; top: 16px; }
+  .bars > div { grid-template-columns: 108px minmax(0, 1fr) 46px; gap: 10px; }
+  .bars span { grid-column: auto; }
+  .bars i { height: 20px; }
+  .film video { max-width: 250px; }
+  .view { width: 100vw; border-radius: 0; }
+  .view div { flex-wrap: nowrap; }
+
+  /* job radar: canvas, number and explanation fit one phone screen */
+  main:has(.ch) { gap: 30px; }
+  .ch { margin-top: 0; padding: 14px 0 22px; }
+  .ch-bar { gap: 8px; }
+  .ch-ctrl { width: 100%; }
+  .ch-ctrl .ch-play { flex: 1; }
+  .ch-screen { margin-top: 10px; }
+  .ch-screen canvas { height: 176px; }
+  .ch-now { margin-top: 14px; touch-action: pan-y; }
+  .ch-now article { gap: 12px; align-content: start; }
+  .ch .big-n { font-size: 46px; }
+  .ch .big-n small { margin-top: 6px; }
+  .case-page .ch h2 { margin-bottom: 6px; }
+  .ch .apps { margin-top: 10px; }
+  .ch-why { padding: 14px 16px; }
+  .gain { gap: 0; }
+  .gain > div { padding: 18px 0; border: 0; border-top: 1px solid var(--line-2); border-radius: 0; background: none; }
+  .rules > div { padding: 18px; }
+
+  .case-page .phones figcaption a { display: inline-flex; align-items: center; min-height: 44px; }
+  .case-page article h3 { margin-top: 28px; }
+  .case-page :is(.ifp-reel, .path, .learned, .steps4, .gain, .rules, .fl-flow) h3 { margin-top: 0; }
+  .reader-tools { top: 62px !important; }
+  .story-links { gap: 4px 20px; }
+  .story-links a { min-height: 44px; }
+}
+
+/* the wide growth chart is redrawn for a narrow screen */
+.grow svg.tall { display: none; }
+@media (max-width: 700px) {
+  .grow svg.wide { display: none; }
+  .grow svg.tall { display: block; }
+  .grow svg.tall text { font-size: 16px; }
+  .grow svg.tall text.big { font-size: 28px; }
+  .grow .tall .late:not(.big) { display: initial; }
+}
+@media (max-width: 370px) {
+  header.site nav a:not(.pill) { padding-inline: 5px; }
+  header.site nav .pill { padding-inline: 11px; margin-left: 3px; }
+  header.site nav, header.site nav .pill { font-size: 15px; }
+  .hero-cta { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 340px) {
+  header.site .w { padding-inline: 10px; gap: 4px; }
+  header.site nav a:not(.pill) { padding-inline: 4px; }
+  header.site nav, header.site nav .pill { font-size: 14px; }
+  header.site nav .pill { padding-inline: 9px; }
+}

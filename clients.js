@@ -36,5 +36,11 @@
     if (event.key === 'ArrowLeft') show(at - 1);
     if (event.key === 'ArrowRight') show(at + 1);
   });
+  let x;
+  picture.addEventListener('touchstart', event => { x = event.touches.length === 1 ? event.touches[0].clientX : undefined; }, {passive: true});
+  picture.addEventListener('touchend', event => {
+    const dx = x === undefined ? 0 : event.changedTouches[0].clientX - x;
+    if (Math.abs(dx) > 45) show(at + (dx < 0 ? 1 : -1));
+  }, {passive: true});
   view.addEventListener('close', () => shots[at].focus({preventScroll: true}));
 })();
