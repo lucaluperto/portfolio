@@ -28,5 +28,5 @@
     if (target.matches('.star-r strong, .reel-count, .ifp-view-count strong, .ad-facts dd')) count(target);
     if (target.matches('.funnel-metrics')) target.querySelectorAll('strong').forEach((number, n) => setTimeout(count, 150 + n * 400, number));
   }), {threshold: .12, rootMargin: '0px 0px -6% 0px'});
-  document.querySelectorAll('.star, .star-r strong, .funnel-metrics, .creator-track, .ifp-reel, .reel-count, .ifp-view-count strong, .ad-facts dd').forEach(element => observer.observe(element));
+  document.querySelectorAll('.star, .vbars, .planets, .duos, .lanes, .star-r strong, .funnel-metrics, .creator-track, .ifp-reel, .reel-count, .ifp-view-count strong, .ad-facts dd').forEach(element => observer.observe(element));
 })();

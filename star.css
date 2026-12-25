@@ -53,3 +53,17 @@
 }
 
 .case-page .cover-chart strong { color: #fff; }
+
+/* the end of a project: write to me, or read the next one */
+.project-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 44px; padding: clamp(20px, 2.6vw, 32px); border-radius: 20px; background: var(--pencil); color: var(--ink); }
+.case-page .project-end :is(h2, h3) { margin: 0; color: var(--ink); font: 800 clamp(22px, 2.5vw, 32px)/1.12 var(--display); letter-spacing: -.035em; }
+.case-page .project-end p { margin: 6px 0 0; color: var(--ink); font-size: 17px; }
+.project-end-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.case-page .project-end .pill { color: #fff; text-decoration: none; }
+.case-page .project-next { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.project-end a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 720px) {
+  .project-end { gap: 12px; margin-top: 26px; padding: 16px; border-radius: 16px; }
+  .case-page .project-end p { font-size: 15px; }
+  .project-end-links, .project-end .pill { width: 100%; box-sizing: border-box; }
+}
