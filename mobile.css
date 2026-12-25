@@ -4,6 +4,16 @@
 .case-page h1 + p, .case-page h1 + .lede { margin-top: 14px; }
 .case-page h2 + p { margin-top: 10px; }
 .ad-gallery .ad-objective strong { color: #fff; }
+/* links to clients' own websites */
+a.ext { color: inherit; text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .18em; }
+a.ext:hover { color: var(--pencil-text); }
+a.ext::after { content: "\2197"; margin-left: .18em; font-size: .72em; font-family: var(--sans); text-decoration: none; display: inline-block; }
+.site-links { margin-top: 22px; }
+.hotel-links { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; margin: 16px 0 0; padding: 0; }
+.hotel-links li { margin: 0 !important; padding: 8px 0 12px; border-top: 1px solid var(--line-2); font-weight: 700; }
+.hotel-links a { display: inline-block; padding: 7px 0; line-height: 1.35; color: var(--ink); }
+.hotel-links span { display: block; font-weight: 400; font-size: 15px; color: var(--dim); }
+
 #azzurro-top-ten .ifp-play { top: 50%; }   /* these covers already carry a play sign */
 
 @media (max-width: 700px) {
@@ -109,8 +119,9 @@
   .rules > div { padding: 18px; }
 
   .case-page .phones figcaption a { display: inline-flex; align-items: center; min-height: 44px; }
-  .case-page article h3 { margin-top: 28px; }
-  .case-page :is(.ifp-reel, .path, .learned, .steps4, .gain, .rules, .fl-flow) h3 { margin-top: 0; }
+  .hotel-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+  .hotel-links a.ext::after { display: none; }
+  .site-links a { display: inline-block; padding: 9px 0; }
   .reader-tools { top: 62px !important; }
   .story-links { gap: 4px 20px; }
   .story-links a { min-height: 44px; }
@@ -125,6 +136,7 @@
   .grow svg.tall text.big { font-size: 28px; }
   .grow .tall .late:not(.big) { display: initial; }
 }
+@media (max-width: 385px) { header.site nav .pill { padding-inline: 11px; } }
 @media (max-width: 370px) {
   header.site nav a:not(.pill) { padding-inline: 5px; }
   header.site nav .pill { padding-inline: 11px; margin-left: 3px; }
