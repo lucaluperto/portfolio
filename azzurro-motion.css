@@ -1,0 +1,43 @@
+/* Motion for the Azzurro page: it runs by itself, so it works on a phone too. */
+.reel-strip { display: block; margin: 0 calc(50% - 50vw); padding: 16px 0 4px; overflow: hidden; }
+.reel-strip span { display: flex; gap: 10px; width: max-content; animation: strip 46s linear infinite; }
+.reel-strip img { width: 84px; height: 150px; border-radius: 12px; object-fit: cover; background: var(--panel); }
+.reel-strip:hover span, .reel-strip:focus-visible span { animation-play-state: paused; }
+.reel-strip:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+@keyframes strip { to { transform: translateX(calc(-50% - 5px)); } }
+
+/* clips: a silent loop first, the whole ad with sound on a tap */
+.clip-media { position: relative; min-width: 0; align-self: stretch; overflow: hidden; background: #102629; }
+.clip-media::before { content: ""; display: block; padding-top: 177.78%; }
+.clip-media > video, .clip-play video { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-height: none !important; aspect-ratio: auto !important; border-radius: 0 !important; }
+.clip-play { position: absolute; inset: 0; z-index: 2; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.clip-play video { object-fit: cover !important; }
+.clip-play span { position: absolute; left: 7px; bottom: 8px; padding: 6px 11px; border-radius: 99px; background: var(--ink); color: #fff; font: 700 14px/1.3 var(--sans); }
+.clip-play:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+.video-proof .clip-media { border-radius: 9px; }
+
+/* covers that take turns */
+.cover.fades img { opacity: 0; animation: turn-2 8s infinite; }
+.fades img:nth-child(2) { animation-delay: -4s; }
+@keyframes turn-2 { 0%, 44% { opacity: 1; } 50%, 94% { opacity: 0; } 100% { opacity: 1; } }
+
+/* the funnel draws its line and its numbers count */
+.go .funnel-metrics { border-left-color: transparent; background: linear-gradient(var(--blue), var(--blue)) no-repeat 0 0 / 3px 0; background-origin: border-box; }
+.go .funnel-metrics.seen { background-size: 3px 100%; transition: background-size 1.4s ease-out; }
+.go .funnel-metrics > div { opacity: 0; transform: translateX(14px); }
+.go .funnel-metrics.seen > div { opacity: 1; transform: none; transition: opacity .5s, transform .5s; transition-delay: calc(.15s + var(--n) * .4s); }
+.creator-track span { transform-origin: 0 50%; }
+.go .creator-track span { transform: scaleX(0); }
+.go .creator-track.seen span { transform: none; transition: transform 1.1s cubic-bezier(.2,.8,.2,1); }
+.go .ifp-reel { opacity: 0; transform: translateY(26px); }
+.go .ifp-reel.seen { opacity: 1; transform: none; transition: opacity .55s, transform .55s cubic-bezier(.2,.8,.2,1), border-color .2s, box-shadow .2s; }
+
+@media (max-width: 720px) {
+  .reel-strip { padding-top: 12px; }
+  .reel-strip img { width: 62px; height: 110px; border-radius: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel-strip { overflow-x: auto; }
+  .reel-strip span, .fades img { animation: none !important; }
+  .fades img:first-child { opacity: 1; }
+}

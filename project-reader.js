@@ -5,8 +5,9 @@
   const overview = document.querySelector('[data-hub-overview]');
   const gallery = overview?.querySelector('.work-films');
   gallery?.addEventListener('play', event => {
-    if (!(event.target instanceof HTMLVideoElement)) return;
-    gallery.querySelectorAll('video').forEach(video => {
+    // the silent loops have no controls and may run together
+    if (!(event.target instanceof HTMLVideoElement) || !event.target.controls) return;
+    gallery.querySelectorAll('video[controls]').forEach(video => {
       if (video !== event.target) video.pause();
     });
   }, true);
